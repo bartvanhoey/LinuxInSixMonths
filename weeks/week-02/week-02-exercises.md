@@ -96,3 +96,21 @@ du -sh /var/* 2>/dev/null
 du -ah | sort -rh | head
 
 ```
+
+## Exercise 2: `df` (disk free) in depth
+
+```bash
+# du stands for disk usage. It reports how much disk space files and directories take up, and it walks the directory tree recursively.
+
+# Show the disk usage of ~/src directory inside the user's home directory, in human-readable format (e.g., KB, MB, GB):
+du -sh ~/src
+
+# sizes of everything in /var, hiding permission errors
+du -sh /var/* 2>/dev/null
+
+# 10 biggest files and directories under here
+du -ah | sort -rh | head
+
+```
+
+

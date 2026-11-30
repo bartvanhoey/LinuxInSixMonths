@@ -12,7 +12,7 @@ Build A? · Quality A? · Architecture A? · Tests C?* · Dead Code A? · API A~
 
 **Scope:** Docs-only repository; Fallback checks (markdownlint, link and structure checks).
 
-> Full report: [reports/health-audit-2026-11-18.md](reports/health-audit-2026-11-18.md)
+> Full report: [reports/archive/health-audit-2026-11-18.md](reports/archive/health-audit-2026-11-18.md)
 
 ## How to use this plan
 

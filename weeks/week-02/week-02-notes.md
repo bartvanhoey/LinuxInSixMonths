@@ -124,10 +124,11 @@ Viewing files:
 
 Disk usage and `tree`:
 
-- [ ] `df -h` and `df -hT`; note the 9p/drvfs mounts for Windows drives.
+- [x] `df -h` and `df -hT`; note the 9p/drvfs mounts for Windows drives.
 - [x] `du -sh`, `du -h --max-depth=1 | sort -h`, `du -ah | sort -rh | head`.
-- [ ] Explain why `df` (per filesystem) and `du` (per directory tree) can disagree.
-- [ ] `sudo apt install tree`; try `tree -L 2`, `tree -a -I node_modules`, `tree -d`.
+- [x] Explain why `df` (per filesystem) and `du` (per directory tree) can disagree.
+
+=> df asks "how full is the disk?", du asks "what's using the space?" (the next checklist item).
 
 Links lab in `/tmp/links-lab`:
 

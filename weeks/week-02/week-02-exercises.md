@@ -36,7 +36,7 @@ cat < '--spaces in this filename--'
 cat < ...hidden-file
 ```
 
-## Exercise 2: `ls` in depth
+## Exercise 3: `ls` in depth
 
 ```bash
 # List all files in the current directory, including hidden files, and show their inode numbers
@@ -65,7 +65,7 @@ ls -ld /tmp
 
 ```
 
-## Exercise 2: `du` (disk usage) in depth
+## Exercise 4: `du` (disk usage) in depth
 
 ```bash
 # du stands for disk usage. It reports how much disk space files and directories take up, and it walks the directory tree recursively.
@@ -81,7 +81,7 @@ du -ah | sort -rh | head
 
 ```
 
-## Exercise 2: `df` (disk free) in depth
+## Exercise 5: `df` (disk free) in depth
 
 ```bash
 # df stands for disk free. It reports free and used space per mounted filesystem, not per directory like du.
@@ -93,7 +93,7 @@ df -h
 df -hT
 ```
 
-## Exercise 2: `find` in depth
+## Exercise 6: `find` in depth
 
 ```bash
 # Find all files in the current directory & subdirectories exactly 1033 bytes and not executable
@@ -274,4 +274,248 @@ find ~/src -type d \( -name bin -o -name obj \) -prune -print0 | du -shc --files
 find ~/src -type f -name "*.cs" -exec grep -l "TODO" {} +
 # G6. Find duplicate-sized files in `docs/images`, sorted by size (`-printf '%s %p\n' | sort -n`).
 find docs/images -type f -printf '%s %p\n' | sort -n
+```
+
+## Exercise 7: following logs with `tail -f`
+
+Try each task yourself first; the solutions are at the end of this exercise. Parts A to F use a fake log writer, so you can drill the commands without .NET. Parts G and H use a real ASP.NET Core app.
+
+### Setup A: a fake log writer
+
+```bash
+mkdir -p /tmp/tail-lab && cd /tmp/tail-lab
+: > app.log
+
+# Writes one line per second in the background: a mix of INFO, WARN and ERROR
+(
+  i=0
+  while true; do
+    i=$((i+1))
+    case $((i % 5)) in
+      0) level=ERROR ;;
+      1|3) level=WARN ;;
+      *) level=INFO ;;
+    esac
+    echo "$(date +%T) $level request $i path=/api/items/$((RANDOM % 20))" >> app.log
+    sleep 1
+  done
+) &
+echo "writer PID: $!"
+```
+
+Stop it when you are done with Parts A to F: `kill <PID>` (or `kill %1`).
+
+### Part A: the basics
+
+- [ ] A1. Show the last 10 lines of `app.log`, then the last 3. What is the default?
+- [ ] A2. Follow the file live with `tail -f`. Stop with Ctrl-C. Does Ctrl-C stop the writer too? Why not?
+- [ ] A3. Follow the file but start with the last 20 lines (`tail -n 20 -f`).
+- [ ] A4. Show everything from line 5 onwards (`tail -n +5`), no following.
+- [ ] A5. Follow only new lines, with no history (`tail -n 0 -f`).
+- [ ] A6. Follow two files at once (`tail -f app.log /etc/hostname`). What does tail print between files?
+- [ ] A7. Compare `head -n 3`, `tail -n 3` and `sed -n '4,6p'` on the same file.
+
+### Part B: filtering a live stream
+
+- [ ] B1. Follow only the ERROR lines: `tail -f app.log | grep ERROR`.
+- [ ] B2. Follow ERROR **or** WARN lines (`grep -E`).
+- [ ] B3. Follow everything except INFO (`grep -v`).
+- [ ] B4. Add a second filter after the first: `tail -f app.log | grep ERROR | grep 'items/1'`. Does it print anything quickly? Why does it feel stuck?
+- [ ] B5. Fix B4 with `grep --line-buffered` on the first grep. Explain why a grep in the middle of a pipe buffers its output but a grep at the end does not.
+- [ ] B6. Highlight instead of filter: `tail -f app.log | grep --color=always -E 'ERROR|$'` (the empty `$` alternative keeps every line).
+- [ ] B7. Only print the time and level with `awk` on the live stream (`awk '{print $1, $2}'`). Do you need `fflush()` or `stdbuf`? Try `| awk '{print $1, $2; fflush()}'`.
+
+### Part C: when the file changes underneath you
+
+- [ ] C1. Terminal 1: `tail -f app.log`. Terminal 2: `: > app.log` (truncate). Note the message `tail` prints and what happens to the following.
+- [ ] C2. Terminal 1: `tail -f app.log`. Terminal 2: `mv app.log app.log.1 && touch app.log`. Does `tail -f` follow the new file? Which one does it show?
+- [ ] C3. Repeat C2 with `tail -F app.log`. What changed, and what do the extra messages say?
+- [ ] C4. Delete the file while `tail -f` runs (`rm app.log`). The writer is still running and recreates the file with `>>`. Does `tail -f` see the new file? Does `tail -F`?
+- [ ] C5. Explain in one sentence each: `-f` = `--follow=descriptor`, `-F` = `--follow=name --retry`. Which one do you want for log rotation?
+- [ ] C6. Start `tail -F /tmp/tail-lab/does-not-exist.log`. Then create the file. What happens?
+
+### Part D: `less +F`
+
+- [ ] D1. Run `less +F app.log`. Compare with `tail -f`.
+- [ ] D2. Press Ctrl-C to stop following, scroll up with the arrow keys and search with `/ERROR`.
+- [ ] D3. Press `F` to resume following, then `q` to quit.
+- [ ] D4. When is `less +F` better than `tail -f`? When is it worse?
+
+### Part E: stdout, stderr and redirection
+
+- [ ] E1. Run this and note what ends up in the file and what on your screen:
+
+  ```bash
+  ( echo "to stdout"; echo "to stderr" >&2 ) > out.log
+  ```
+
+- [ ] E2. Redirect both streams into one file: `> out.log 2>&1`. Then swap the order: `2>&1 > out.log`. What differs?
+- [ ] E3. Append instead of overwrite (`>>`). Why do you want `>>` for a log you are following with `tail -f`?
+- [ ] E4. Send the same output to the screen **and** a file with `tee`: `command 2>&1 | tee out.log`.
+- [ ] E5. Run `ls /nonexistent /tmp > both.log 2>&1` and read `both.log`. Where does the error line appear?
+
+### Part F: the log as a tool
+
+- [ ] F1. Count the lines per level with `awk '{print $2}' app.log | sort | uniq -c`.
+- [ ] F2. Show the last 5 ERROR lines: `grep ERROR app.log | tail -n 5`.
+- [ ] F3. Count the requests per second with `cut -c1-8 app.log | uniq -c | tail`.
+- [ ] F4. Follow the file and count the ERROR lines so far with a watcher in a second terminal: `watch -n 1 'grep -c ERROR /tmp/tail-lab/app.log'`.
+- [ ] F5. Use `tail -f app.log | head -n 5`. Why does `tail` exit by itself after 5 lines?
+
+### Setup B: a real ASP.NET Core app
+
+Run this once. It creates a minimal web API and adds one log line of our own.
+
+```bash
+cd ~/src
+dotnet new webapi -o tail-demo --no-https
+cd tail-demo
+```
+
+Open `Program.cs` and add this line above `app.Run();`:
+
+```csharp
+app.MapGet("/hello/{name}", (string name, ILogger<Program> logger) =>
+{
+    logger.LogInformation("Hello requested for {Name}", name);
+    return $"Hello {name}";
+});
+```
+
+Run it so that it writes to a log file. The port is fixed, so you can use the same `curl` commands:
+
+```bash
+dotnet run --no-launch-profile -- --urls http://localhost:5099 \
+  --Logging:LogLevel:Microsoft.AspNetCore=Information > /tmp/app.log 2>&1
+```
+
+The command line after `--` is passed to the app. The second option turns on request logging, which is hidden by default.
+
+### Part G: follow the real app
+
+- [ ] G1. Terminal 1: run the command above. Terminal 2: `tail -f /tmp/app.log`. Terminal 3: `curl -i localhost:5099/weatherforecast`. What lines appear in terminal 2?
+- [ ] G2. `curl -i localhost:5099/nothing-here`. Which status code and which log line do you see?
+- [ ] G3. `curl localhost:5099/hello/Linux` and find your own `Hello requested for Linux` line in the log.
+- [ ] G4. Follow the log and print only lines with `Hello` or a 404 (`grep --line-buffered -E 'Hello|404'`).
+- [ ] G5. Send 20 requests in a loop: `for i in $(seq 1 20); do curl -s localhost:5099/hello/user$i > /dev/null; done`. Watch the log scroll.
+- [ ] G6. Find the line with `Now listening on:` using `grep -n`.
+- [ ] G7. Stop the app (Ctrl-C in terminal 1). What does the last part of the log say about shutdown?
+- [ ] G8. Run it **without** `> /tmp/app.log 2>&1`. Where does the output go, and why can't you follow it from another terminal?
+- [ ] G9. Run it again with only `> /tmp/app.log` (no `2>&1`) and trigger an unhandled error, for example by starting a second copy on the same port. Which output went to the file and which stayed on your screen? Explain what this means for production logs.
+
+### Part H: the file is gone, but the process is not
+
+Run the app with `> /tmp/app.log 2>&1` again, then:
+
+- [ ] H1. Find the app's PID: `pgrep -f tail-demo` (note: there may be two entries, `dotnet run` and the app itself).
+- [ ] H2. `ls -l /proc/<pid>/fd`. Which descriptors are 0, 1 and 2, and where do 1 and 2 point?
+- [ ] H3. `rm /tmp/app.log` while the app is running. Send a few requests. Does the app still work?
+- [ ] H4. `ls -l /proc/<pid>/fd` again. What does the `(deleted)` suffix mean?
+- [ ] H5. Read the "deleted" log back with `cat /proc/<pid>/fd/1`. Why does this work?
+- [ ] H6. Does `df` show the space as free? Why is a big log that was deleted while the process is running a classic reason for a full disk?
+- [ ] H7. Recover: restart the app with `> /tmp/app.log 2>&1`, or truncate instead of deleting (`: > /tmp/app.log`). Which is safe to do on a running process?
+
+### Solutions
+
+Peek only after you tried. Parts A to F use `/tmp/tail-lab`.
+
+```bash
+cd /tmp/tail-lab
+
+# Part A
+tail app.log                       # A1: default is 10 lines
+tail -n 3 app.log
+tail -f app.log                    # A2: Ctrl-C only stops tail; the writer is a separate background process
+tail -n 20 -f app.log              # A3
+tail -n +5 app.log                 # A4: +5 means "starting at line 5"
+tail -n 0 -f app.log               # A5
+tail -f app.log /etc/hostname      # A6: prints a header ==> file <== whenever the source changes
+head -n 3 app.log; tail -n 3 app.log; sed -n '4,6p' app.log    # A7
+
+# Part B
+tail -f app.log | grep ERROR                         # B1
+tail -f app.log | grep -E 'ERROR|WARN'               # B2
+tail -f app.log | grep -v INFO                       # B3
+tail -f app.log | grep ERROR | grep 'items/1'        # B4: the first grep writes into a pipe, so it
+                                                     #     buffers (about 4 KB) and flushes late
+tail -f app.log | grep --line-buffered ERROR | grep 'items/1'   # B5
+# B5: grep only line-buffers when stdout is a terminal. In the middle of a pipe stdout is a pipe,
+#     so libc switches to block buffering. At the end of the pipe grep writes to your terminal.
+tail -f app.log | grep --color=always -E 'ERROR|$'   # B6
+tail -f app.log | awk '{print $1, $2; fflush()}'     # B7: awk buffers like grep in a pipe;
+                                                     #     use fflush() or `stdbuf -oL awk ...`
+
+# Part C
+: > app.log                        # C1: tail prints "file truncated" and continues from the start
+mv app.log app.log.1 && touch app.log
+# C2: tail -f follows the OLD file (the same inode, now named app.log.1), not the new app.log.
+#     Because the writer runs `>> app.log`, it creates/writes the NEW file, so tail shows nothing new.
+tail -F app.log                    # C3: prints "has become inaccessible" and "has appeared; following
+                                   #     new file", then follows the new file by name
+rm app.log                         # C4: tail -f stays on the deleted inode and sees nothing new; tail -F
+                                   #     notices the file reappear and follows it
+# C5: -f = follow the open file descriptor (the inode), -F = follow the NAME and reopen it if replaced.
+#     Use -F for logs that are rotated.
+tail -F /tmp/tail-lab/does-not-exist.log   # C6: waits quietly and starts printing as soon as the file exists
+
+# Part D
+less +F app.log                    # D1: same as tail -f, but you can stop following without leaving
+# D2: Ctrl-C stops following (like normal less), arrows/PgUp scroll, /ERROR searches
+# D3: F resumes following, q quits
+# D4: better for reading around while the log still grows; worse for piping, scripting and filtering
+
+# Part E
+( echo "to stdout"; echo "to stderr" >&2 ) > out.log   # E1: stdout goes to the file, stderr to the screen
+( echo "to stdout"; echo "to stderr" >&2 ) > out.log 2>&1   # E2: both in the file
+( echo "to stdout"; echo "to stderr" >&2 ) 2>&1 > out.log   # E2: stderr goes to the old stdout (the
+                                                            #     screen), only stdout goes to the file
+# Redirections are read left to right: 2>&1 copies where stdout points AT THAT MOMENT.
+( echo one ) >> out.log                              # E3: >> keeps tail -f valid; > truncates the file
+ls /nonexistent /tmp 2>&1 | tee out.log              # E4
+ls /nonexistent /tmp > both.log 2>&1; cat both.log   # E5: the error line comes first (stderr is unbuffered)
+
+# Part F
+awk '{print $2}' app.log | sort | uniq -c            # F1
+grep ERROR app.log | tail -n 5                       # F2
+cut -c1-8 app.log | uniq -c | tail                   # F3
+watch -n 1 'grep -c ERROR /tmp/tail-lab/app.log'     # F4
+tail -f app.log | head -n 5                          # F5: head exits after 5 lines; tail gets SIGPIPE on
+                                                     #     its next write and exits too
+```
+
+```text
+# Part G
+# G1: "Request starting HTTP/1.1 GET http://localhost:5099/weatherforecast", then "Executing endpoint",
+#     "Executed endpoint" and "Request finished ... 200". Each request logs several lines.
+# G2: HTTP/1.1 404 Not Found; the log shows "Request finished ... - 404"
+# G3: "Hello requested for Linux" is written by your logger.LogInformation line.
+tail -f /tmp/app.log | grep --line-buffered -E 'Hello|404'                    # G4
+for i in $(seq 1 20); do curl -s localhost:5099/hello/user$i > /dev/null; done   # G5
+grep -n 'Now listening on' /tmp/app.log                                       # G6
+# G7: "Application is shutting down..." after Ctrl-C.
+# G8: without a redirect, output goes to the terminal of terminal 1 (its stdout is the tty), and
+#     another terminal cannot attach to it. That is why services log to a file or to journald.
+# G9: with only `> /tmp/app.log`, the app's logger still writes its `fail: ... address already in use`
+#     message to the file (the .NET console logger uses stdout). What stays on the screen is stderr:
+#     the unhandled-exception / crash output (stack trace, abort message) when the process dies.
+#     So the log file alone can miss the crash details. Redirect both streams (`2>&1`), or better:
+#     let systemd/journald collect them.
+
+# Part H
+# H1: pgrep -f tail-demo ; the app process is the child of `dotnet run`
+# H2: 0 -> /dev/null or terminal, 1 -> /tmp/app.log, 2 -> /tmp/app.log
+# H3: yes, the app keeps working; it writes to its already-open file descriptor
+# H4: "(deleted)" means the name is gone, but the process still holds the inode open
+cat /proc/<pid>/fd/1       # H5: the kernel keeps the inode alive while any process holds it open
+# H6: no, df still counts the space, because the inode is not released until the process closes it.
+#     Check with: ls -l /proc/*/fd 2>/dev/null | grep deleted
+# H7: truncating (: > /tmp/app.log) is safe: the inode and descriptor stay, only the content goes.
+#     Deleting needs an app restart (or a signal that makes it reopen its logs) to free the space.
+```
+
+Clean up when you are finished:
+
+```bash
+kill %1 2>/dev/null      # the fake writer, if it is still running in this shell
+rm -rf /tmp/tail-lab /tmp/app.log
 ```

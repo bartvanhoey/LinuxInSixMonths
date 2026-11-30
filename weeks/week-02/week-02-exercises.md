@@ -100,15 +100,11 @@ du -ah | sort -rh | head
 ## Exercise 2: `df` (disk free) in depth
 
 ```bash
-# du stands for disk usage. It reports how much disk space files and directories take up, and it walks the directory tree recursively.
+# df stands for disk free. It reports free and used space per mounted filesystem, not per directory like du.
 
-# Show the disk usage of ~/src directory inside the user's home directory, in human-readable format (e.g., KB, MB, GB):
-du -sh ~/src
+# Show all mounted filesystems with sizes in human-readable format (e.g., KB, MB, GB)
+df -h
 
-# sizes of everything in /var, hiding permission errors
-du -sh /var/* 2>/dev/null
-
-# 10 biggest files and directories under here
-du -ah | sort -rh | head
-
+# Same, and also show the filesystem type (in WSL the Windows drives appear as 9p or drvfs)
+df -hT
 ```

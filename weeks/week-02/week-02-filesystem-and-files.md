@@ -4,7 +4,7 @@
 
 *Phase 1: Shell fluency (Weeks 1-4)*
 
-- [ ] **Done**
+- [x] **Done**
 
 **Goal:** Move around confidently and know where things live.
 

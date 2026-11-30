@@ -132,25 +132,25 @@ Disk usage and `tree`:
 
 Links lab in `/tmp/links-lab`:
 
-- [ ] Create `a.txt`, `ln a.txt hard.txt`, `ln -s a.txt soft.txt`.
-- [ ] `ls -li`: compare inode numbers (hard link shares one, symlink does not).
-- [ ] Delete `a.txt`: hard link still works, symlink is dangling; find it with `find . -xtype l`.
-- [ ] `stat` each file and watch the link count.
-- [ ] Try a hard link to a directory and across filesystems; note both errors and why symlinks have no such limits.
-- [ ] Real-world symlinks: `ls -l /etc/alternatives`, `readlink -f $(which dotnet)`.
+- [x] Create `a.txt`, `ln a.txt hard.txt`, `ln -s a.txt soft.txt`.
+- [x] `ls -li`: compare inode numbers (hard link shares one, symlink does not).
+- [x] Delete `a.txt`: hard link still works, symlink is dangling; find it with `find . -xtype l`.
+- [x] `stat` each file and watch the link count.
+- [x] Try a hard link to a directory and across filesystems; note both errors and why symlinks have no such limits.
+- [x] Real-world symlinks: `ls -l /etc/alternatives`, `readlink -f $(which dotnet)`.
 
 `find` in depth (do it under `~`, not `/mnt/c`):
 
-- [ ] Name and type: `-name`, `-iname`, `-type f|d|l`.
-- [ ] Size and time: `-size +10M`, `-mtime -1`, `-mmin -30`.
-- [ ] Owner and permissions: `-user`, `-perm`.
-- [ ] Actions: `-exec cmd {} \;` vs `-exec cmd {} +`; run without `-delete` first.
-- [ ] Pruning: `find . -name bin -prune -o -name "*.cs" -print`.
-- [ ] Hide errors with `2>/dev/null` and note why it goes at the end.
-- [ ] Challenge: the 10 largest files under `~/src`.
-- [ ] Challenge: `.csproj` files modified this week.
-- [ ] Challenge: all empty directories in a repo.
-- [ ] Compare `find` with `locate` (`sudo updatedb`) and `fd`.
+- [x] Name and type: `-name`, `-iname`, `-type f|d|l`.
+- [x] Size and time: `-size +10M`, `-mtime -1`, `-mmin -30`.
+- [x] Owner and permissions: `-user`, `-perm`.
+- [x] Actions: `-exec cmd {} \;` vs `-exec cmd {} +`; run without `-delete` first.
+- [x] Pruning: `find . -name bin -prune -o -name "*.cs" -print`.
+- [x] Hide errors with `2>/dev/null` and note why it goes at the end.
+- [x] Challenge: the 10 largest files under `~/src`.
+- [x] Challenge: `.csproj` files modified this week.
+- [x] Challenge: all empty directories in a repo.
+- [x] Compare `find` with `locate` (`sudo updatedb`) and `fd`.
 
 ### `head`: first lines of a file
 
@@ -212,6 +212,56 @@ A symbolic link (symlink) is a special file that points to another file or direc
 | `libc-2.6.so` | Target file the link resolves to |
 
 Programs ask for `libc.so.6`; the system can swap the real library (`libc-2.6.so`) for a newer one by repointing the link.
+
+### Symbolic links: why they are useful
+
+A listing (for example in `/usr/lib`) can show an entry that starts with `l` and has two names. That is a symbolic link (also called a soft link or symlink). On Unix-like systems a file can be referenced by multiple names.
+
+The scenario:
+
+- A program needs a shared resource called `foo`, but `foo` changes version often.
+- Putting the version in the filename (`foo-2.6`) lets an administrator see which version is installed.
+- Renaming the file on every upgrade would mean updating every program that uses it.
+
+The solution:
+
+- Install `foo-2.6` and create a symlink `foo` that points to it. Programs open `foo` and get `foo-2.6`.
+- To upgrade, add `foo-2.7`, delete the `foo` link and create a new `foo` link that points to `foo-2.7`.
+- Both versions stay on disk. If `foo-2.7` has a bug, delete the link and point it back to `foo-2.6`.
+
+```bash
+ln -s foo-2.6 foo      # foo -> foo-2.6
+ln -sfn foo-2.7 foo    # repoint the link to the new version (-f replace, -n treat an existing link as a file)
+ls -l foo              # lrwxrwxrwx ... foo -> foo-2.7
+```
+
+The `libc.so.6 -> libc-2.6.so` example above is exactly this pattern on a Fedora system: programs looking for `libc.so.6` get `libc-2.6.so`.
+
+### Hard links (preview)
+
+A hard link also gives a file more than one name, but in a different way than a symlink. The differences between the two types are covered with `ln` in the links lab above.
+
+### File permissions: what mode `600` means
+
+A mode like `600` is a permission setting in octal. Each digit is a sum of permission bits: read = 4, write = 2, execute = 1.
+
+| Digit | Applies to | Value | Meaning |
+| --- | --- | --- | --- |
+| `6` | Owner (user) | 4 + 2 | read and write |
+| `0` | Group | 0 | no access |
+| `0` | Others | 0 | no access |
+
+So `600` means only the owner can read and write the file, and nobody else has any access. In `ls -l` it shows as `-rw-------`.
+
+```bash
+chmod 600 secret.txt         # set the mode
+ls -l secret.txt             # -rw------- 1 you you ... secret.txt
+stat -c '%a %A' secret.txt   # 600 -rw-------
+```
+
+- It is the standard mode for private files. SSH refuses a private key (such as `~/.ssh/id_ed25519`) that is not `600`: "UNPROTECTED PRIVATE KEY FILE".
+- The usual private mode for a directory is `700`, because the execute bit is needed to enter it.
+- Root can read the file regardless of its mode.
 
 ## Exercise 3
 

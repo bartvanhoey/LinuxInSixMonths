@@ -112,5 +112,3 @@ du -sh /var/* 2>/dev/null
 du -ah | sort -rh | head
 
 ```
-
-

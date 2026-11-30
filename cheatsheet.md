@@ -165,11 +165,11 @@ What I'd forget:
 | `cat file` | Print the whole file. |
 | `less file` | Page through a file. Space next page, `b` back, `/word` search, `q` quit. |
 
-_Week 2: add `head`, `tail` and `tail -f`._
+**Week 2: add `head`, `tail` and `tail -f`.**
 
 ## Disk usage
 
-_Week 2: add `du` and `df`._
+**Week 2: add `du` and `df`.**
 
 ## Pipes and text tools
 
@@ -177,7 +177,7 @@ _Week 2: add `du` and `df`._
 | --- | --- |
 | `cmd \| tr -d ' \n'` | Delete all spaces and newlines from the output. |
 
-_Week 3: add redirection, `grep`, `sort`, `uniq`, `cut`, `sed`, `awk`._
+**Week 3: add redirection, `grep`, `sort`, `uniq`, `cut`, `sed`, `awk`.**
 
 ## Editors, tmux and SSH
 
@@ -185,7 +185,7 @@ _Week 3: add redirection, `grep`, `sort`, `uniq`, `cut`, `sed`, `awk`._
 | --- | --- |
 | `ssh -p 2220 user@host` | Connect over SSH on a non-default port. |
 
-_Week 4: add vim, tmux and SSH key basics._
+**Week 4: add vim, tmux and SSH key basics.**
 
 ## Users, groups and permissions
 
@@ -193,39 +193,39 @@ _Week 4: add vim, tmux and SSH key basics._
 | --- | --- |
 | `sudo chown -R $USER:$USER dir` | Make me the owner of `dir` and everything in it. |
 
-_Week 5: add `chmod`, `id`, groups and `sudo`._
+**Week 5: add `chmod`, `id`, groups and `sudo`.**
 
 ## Processes and signals
 
-_Week 6._
+**Week 6.**
 
 ## systemd and journald
 
-_Week 7._
+**Week 7.**
 
 ## Packages and storage
 
-_Week 8._
+**Week 8.**
 
 ## Networking
 
-_Week 13._
+**Week 13.**
 
 ## Firewalls
 
-_Week 14._
+**Week 14.**
 
 ## Bash scripting
 
-_Weeks 15-16._
+**Weeks 15-16.**
 
 ## Docker
 
-_Weeks 17-20._
+**Weeks 17-20.**
 
 ## Ansible
 
-_Weeks 23-24._
+**Weeks 23-24.**
 
 ## WSL and git
 

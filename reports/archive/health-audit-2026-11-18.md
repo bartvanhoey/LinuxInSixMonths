@@ -39,12 +39,12 @@ Compared with the previous audit on the same date (GPA 3.0, Good):
 
 ### Priority Recommendations
 
-1. **Test Coverage (C → A):** Prove the CI works.
+1. **Test Coverage (C → A):** Prove the CI works. ✅ Fixed 2026-11-30 — Docs checks (incl. lychee) green on GitHub; SHA pinning declined
    - Push `fix/health-audit-2026-11-18` and confirm both jobs in `.github/workflows/docs-checks.yml` pass. The `lychee` job in particular has never run (not installed locally).
    - Optionally pin the actions to commit SHAs instead of `@v4` / `@v2`.
    Estimated effort: 15 minutes
 
-2. **Documentation (A, optional polish):** Add 2-3 reference links or example commands per week file.
+2. **Documentation (A, optional polish):** Add 2-3 reference links or example commands per week file. 🚫 Won't fix — optional; week notes files already hold commands and examples
    Estimated effort: 1-2 hours
 
 ### Conclusion

@@ -117,13 +117,37 @@ The shell expands these before the command runs.
 
 ## Finding files
 
+Shape: `find <where> <tests> <action>`. Tests come first, the action last; with no action, `find` prints the matches.
+
 | Command | What it does |
 | --- | --- |
-| `find . -type f` | All regular files below the current directory (`-type d` for directories). |
-| `find . -name '*.md'` | Match by name; quote the pattern so the shell doesn't expand it. |
-| `find . -size 1033c` | Exact size in bytes (`c`); `+10M` means larger than 10 MB. |
-| `find . ! -executable` | `!` negates the next test. |
-| `find . ... -exec cmd {} +` | Run `cmd` on all matches. |
+| `find . -type f` | All regular files below the current directory (`-type d` directories, `-type l` symlinks). |
+| `find . -name '*.md'` | Match by name; quote the pattern so the shell doesn't expand it. `-iname` ignores case. |
+| `find . -maxdepth 2` | Limit the depth (`-mindepth 3` skips the top levels). Put it before the other tests. |
+| `find . -size +10M` | Larger than 10 MB (`-size -100c` smaller than 100 bytes; `1033c` exactly 1033 bytes). |
+| `find . -mtime -1` | Modified less than 24 h ago (`+7` is *more than* 7 days; whole days, rounded down). |
+| `find . -mmin -30` | Modified in the last 30 minutes. |
+| `find . -user "$USER"` | Owned by a user (`-not -user x` for everyone else). |
+| `find . -perm -u+x` | Executable by the owner. `-perm 600` exact, `-perm -600` all these bits, `-perm /600` any of them. |
+| `find . ! -executable` | `!` (or `-not`) negates the next test. |
+| `find . \( -name '*.cs' -o -name '*.csproj' \)` | OR needs `-o` and escaped parentheses. |
+| `find . -empty` | Empty files; add `-type d` for empty directories. |
+| `find . -xtype l` | Broken (dangling) symlinks. |
+| `find . -name bin -prune -o -name '*.cs' -print` | Skip a directory. Keep the `-print`, or the pruned directory prints too. |
+| `find . -name '*.log' -exec rm {} +` | `{} +` passes many files per run (fast); `{} \;` runs the command once per file. |
+| `find . -name '*.tmp' -delete` | Run without `-delete` first, and keep `-delete` last. |
+| `find . -print0 \| xargs -0 cmd` | Safe with spaces and newlines in names. |
+| `find / -name '*.conf' 2>/dev/null` | Hide "Permission denied"; the redirect belongs to `find`, so it goes at the end of the command, not after a pipe. |
+| `find . -type f -printf '%s %p\n' \| sort -rn \| head` | The 10 largest files (size in bytes, then path). |
+| `locate name` | Instant, but reads a daily index (`sudo updatedb` to refresh). |
+| `fd pattern` | Friendly and fast, skips hidden and ignored files (`fdfind` on Ubuntu). |
+
+What I'd forget:
+
+- `-mtime +7` does not match 7.5 days old; use `-mmin` for exact limits.
+- `-exec ... \;` needs the escaped semicolon; `+` does not.
+- `-name` matches only the file name, never a path (`-path` does that).
+- Put `-maxdepth` before other tests or `find` prints a warning.
 
 ## Tricky file names
 

@@ -73,6 +73,9 @@ The four kinds of commands are explained in [Week 1 notes: Working with Commands
 | `ls -F` | Mark directories with `/` and executables with `*`. |
 | `ls -li` | Show inode numbers (see [Links](#links)). |
 | `file name` | Show the file type, based on the contents. |
+| `tree -L 2` | Directory tree, two levels deep (`sudo apt install tree`). |
+| `tree -d` | Directories only. |
+| `tree -a -I node_modules` | Include hidden files, but skip a pattern. |
 
 The fields of `ls -l` are explained in [Week 1 notes: Explanation of ls -l output](weeks/week-01/week-01-notes.md#explanation-of-ls--l-output).
 
@@ -176,11 +179,16 @@ What I'd forget:
 
 | Command | What it does |
 | --- | --- |
+| `df -h` | Free and used space per mounted filesystem, human-readable. `df -hT` adds the filesystem type (Windows drives show as `9p` or `drvfs` in WSL). |
+| `du -sh dir` | One total for a directory (`-s` summary, `-h` human-readable). |
+| `du -h --max-depth=1 \| sort -h` | Size of each immediate subdirectory, smallest to largest. |
+| `du -ah \| sort -rh \| head` | The 10 biggest files and directories under here. |
+| `du -x` | Stay on one filesystem (skips `/mnt/c` in WSL). |
 | `ls -l /proc/<pid>/fd` | Files a process holds open. Fds 0, 1, 2 are stdin, stdout, stderr. |
 | `ls -l /proc/*/fd 2>/dev/null \| grep deleted` | Deleted files still held open: they keep using disk space until the process closes them. |
 | `: > file` | Truncate a file in place. Safe for a log a running process writes to; deleting it is not. |
 
-**Week 2: add `du` and `df`.**
+`df` asks the filesystem how full the disk is; `du` adds up the files under a tree. They can disagree: a deleted file that a running process still holds open counts in `df` but is invisible to `du`.
 
 ## Pipes and text tools
 

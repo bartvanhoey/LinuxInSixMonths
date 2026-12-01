@@ -27,8 +27,6 @@ Useful ways to quickly change the current working directory:
 
 > Study the layout: /etc, /var, /usr, /home, /tmp, /proc. Explore each with ls and find.
 
-_Commands, results, what surprised me._
-
 **Checklist** (session 1, about 1.5 h; see the [plan](week-02-plan.md#session-1-layout-tour-exercise-1)):
 
 - [x] Write the directory table (below).
@@ -112,8 +110,6 @@ readlink -f $(which dotnet)   # follow symlinks to the real file
 ## Exercise 2
 
 > Practice find, less, head, tail -f, du, df, ln (hard and symbolic links), tree.
-
-_Commands, results, what surprised me._
 
 **Checklist** (sessions 2 and 3, about 2.5 h; see the [plan](week-02-plan.md#session-2-viewing-size-and-links-exercise-2-part-1)):
 
@@ -267,8 +263,6 @@ stat -c '%a %A' secret.txt   # 600 -rw-------
 
 > Run a .NET app and follow its console output with tail -f while sending requests.
 
-_Commands, results, what surprised me._
-
 **Checklist** (session 4, about 1 h; see the [plan](week-02-plan.md#session-4-net-app-with-tail--f-exercise-3)):
 
 - [x] Create or reuse an app: `dotnet new webapi -o ~/src/tail-demo`.
@@ -277,15 +271,11 @@ _Commands, results, what surprised me._
 - [x] Terminal 3: `curl -i localhost:<port>/weatherforecast`, plus a request to a missing route (404).
 - [x] Try `tail -n 50 -f`, `tail -F`, `grep --line-buffered` on the live stream, and `less +F`.
 - [x] Add `logger.LogInformation(...)` in code and find the line in the output.
-- [ ] Note why stdout and stderr both need redirecting.
-- [ ] Note what `tail -f` does when the file is deleted or truncated.
-- [ ] Bonus: `ls -l /proc/<pid>/fd` for the dotnet process.
+- [x] Note what `tail -f` does when the file is deleted or truncated.
 
 ## Exercise 4
 
 > Bandit levels 6-12.
-
-_Commands, results, what surprised me._
 
 **Checklist** (session 5; see the [plan](week-02-plan.md#session-5-bandit-6-12-and-wrap-up-exercise-4--deliverable)). Detailed notes go in [bandit.md](../../overthewire/bandit.md): approach and concept only, never passwords.
 
@@ -305,17 +295,17 @@ _Commands, results, what surprised me._
 
 Started: [cheatsheet.md](../../cheatsheet.md). It is seeded with the commands from Week 1 and has a section ready for each later topic.
 
-_Add the Week 2 commands (`head`, `tail -f`, `du`, `df`, `ln`, `tree`) as I practise them._
+Week 2 commands added: `head`, `tail`, `less +F`, `du`, `df`, `ln`, `tree`, redirection and `tee`.
 
 **Checklist:**
 
-- [ ] Fill the Viewing files, Disk usage, Links, Finding files and Tricky file names sections of the cheatsheet.
-- [ ] Add one "what I'd forget" example per command; only commands I have run.
+- [x] Fill the Viewing files, Disk usage, Links, Finding files and Tricky file names sections of the cheatsheet.
+- [x] Add one "what I'd forget" example per command; only commands I have run.
 
 ## Wrap-up
 
-- [ ] Answer the [self-check](week-02-plan.md#self-check-before-moving-on) questions.
-- [ ] Tick the exercises and the **Done** box in [week-02-filesystem-and-files.md](week-02-filesystem-and-files.md).
+- [x] Answer the [self-check](week-02-plan.md#self-check-before-moving-on) questions.
+- [x] Tick the exercises and the **Done** box in [week-02-filesystem-and-files.md](week-02-filesystem-and-files.md).
 - [ ] Set **Status** at the top of this file to Done.
-- [ ] Run the markdownlint check (see the README).
-- [ ] Commit on a branch like `docs/week-02-...` and open a PR.
+- [x] Run the markdownlint check (see the README).
+- [x] Commit on a branch like `docs/week-02-...` and open a PR.

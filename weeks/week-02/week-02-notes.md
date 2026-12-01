@@ -271,12 +271,12 @@ _Commands, results, what surprised me._
 
 **Checklist** (session 4, about 1 h; see the [plan](week-02-plan.md#session-4-net-app-with-tail--f-exercise-3)):
 
-- [ ] Create or reuse an app: `dotnet new webapi -o ~/src/tail-demo`.
-- [ ] Terminal 1: `dotnet run > /tmp/app.log 2>&1`.
-- [ ] Terminal 2: `tail -f /tmp/app.log`.
-- [ ] Terminal 3: `curl -i localhost:<port>/weatherforecast`, plus a request to a missing route (404).
-- [ ] Try `tail -n 50 -f`, `tail -F`, `grep --line-buffered` on the live stream, and `less +F`.
-- [ ] Add `logger.LogInformation(...)` in code and find the line in the output.
+- [x] Create or reuse an app: `dotnet new webapi -o ~/src/tail-demo`.
+- [x] Terminal 1: `dotnet run > /tmp/app.log 2>&1`.
+- [x] Terminal 2: `tail -f /tmp/app.log`.
+- [x] Terminal 3: `curl -i localhost:<port>/weatherforecast`, plus a request to a missing route (404).
+- [x] Try `tail -n 50 -f`, `tail -F`, `grep --line-buffered` on the live stream, and `less +F`.
+- [x] Add `logger.LogInformation(...)` in code and find the line in the output.
 - [ ] Note why stdout and stderr both need redirecting.
 - [ ] Note what `tail -f` does when the file is deleted or truncated.
 - [ ] Bonus: `ls -l /proc/<pid>/fd` for the dotnet process.

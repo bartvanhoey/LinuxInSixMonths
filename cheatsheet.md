@@ -164,10 +164,21 @@ What I'd forget:
 | --- | --- |
 | `cat file` | Print the whole file. |
 | `less file` | Page through a file. Space next page, `b` back, `/word` search, `q` quit. |
-
-**Week 2: add `head`, `tail` and `tail -f`.**
+| `head -n 3 file` | First 3 lines (default 10). |
+| `tail -n 3 file` | Last 3 lines (default 10). `tail -n +5 file` prints from line 5 onwards. |
+| `tail -f file` | Follow a file live (it keeps the open file, so it misses a rotated or replaced file). Ctrl-C stops `tail` only. |
+| `tail -F file` | Follow by name and retry: survives rotation, deletion and a file that does not exist yet. Use it for logs. |
+| `tail -n 0 -f file` | Follow only new lines, no history. |
+| `less +F file` | Like `tail -f`, but Ctrl-C drops into normal `less` (scroll, search); `F` resumes following, `q` quits. |
+| `tail -f f \| grep --line-buffered X` | Filter a live stream; `--line-buffered` is needed when another command follows in the pipe. |
 
 ## Disk usage
+
+| Command | What it does |
+| --- | --- |
+| `ls -l /proc/<pid>/fd` | Files a process holds open. Fds 0, 1, 2 are stdin, stdout, stderr. |
+| `ls -l /proc/*/fd 2>/dev/null \| grep deleted` | Deleted files still held open: they keep using disk space until the process closes them. |
+| `: > file` | Truncate a file in place. Safe for a log a running process writes to; deleting it is not. |
 
 **Week 2: add `du` and `df`.**
 
@@ -176,8 +187,11 @@ What I'd forget:
 | Command | What it does |
 | --- | --- |
 | `cmd \| tr -d ' \n'` | Delete all spaces and newlines from the output. |
+| `cmd > file` | Send stdout to a file (overwrites). `>>` appends, which keeps `tail -f` working. |
+| `cmd > file 2>&1` | Send stdout and stderr to the same file. Order matters: `2>&1 > file` leaves stderr on the screen. |
+| `cmd 2>&1 \| tee file` | Show the output on screen and save it to a file. |
 
-**Week 3: add redirection, `grep`, `sort`, `uniq`, `cut`, `sed`, `awk`.**
+**Week 3: add `grep`, `sort`, `uniq`, `cut`, `sed`, `awk`.**
 
 ## Editors, tmux and SSH
 

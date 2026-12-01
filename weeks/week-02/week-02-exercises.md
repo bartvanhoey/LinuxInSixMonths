@@ -278,7 +278,7 @@ find docs/images -type f -printf '%s %p\n' | sort -n
 
 ## Exercise 7: following logs with `tail -f`
 
-Try each task yourself first; the solutions are at the end of this exercise. Parts A to F use a fake log writer, so you can drill the commands without .NET. Parts G and H use a real ASP.NET Core app.
+Parts A to F use a fake log writer, so you can drill the commands without .NET. Parts G and H use a real ASP.NET Core app.
 
 ### Setup A: a fake log writer
 
@@ -395,6 +395,9 @@ tail -F app.log
 # - Follows the descriptor, like -f: It does not handle rotation or deletion the way -F does. Use less +F with --follow-name (less --follow-name +F app.log) if you want it to reopen a replaced file.
 # D2. Press Ctrl-C to stop following, scroll up with the arrow keys and search with `/ERROR`.
 # D3. Press `F` to resume following, then `q` to quit.
+# D4. When is `less +F` better than `tail -f`? When is it worse?
+# => Better for reading around while the log still grows (scroll back, search, then resume).
+# => Worse for piping, scripting and filtering: less is interactive, so you cannot pipe its output into grep or awk.
 ```
 
 ### Part E: stdout, stderr and redirection
@@ -405,6 +408,19 @@ tail -F app.log
 # E2. Redirect both streams into one file: `> out.log 2>&1`. Then swap the order: `2>&1 > out.log`. What differs?
 ( echo "to stdout"; echo "to stderr" >&2 ) > out.log 2>&1
 ( echo "to stdout"; echo "to stderr" >&2 ) 2>&1 > out.log
+# => The first form puts both streams in the file. In the second, stderr goes to the screen and only stdout goes to the file.
+# => Redirections are read left to right: 2>&1 copies where stdout points AT THAT MOMENT.
+
+# E3. Append instead of overwrite (`>>`). Why do you want `>>` for a log you are following with `tail -f`?
+( echo one ) >> out.log
+# => `>` truncates the file (tail -f prints "file truncated" and starts again); `>>` keeps the content and adds to the end.
+
+# E4. Send the same output to the screen **and** a file with `tee`: `command 2>&1 | tee out.log`.
+ls /nonexistent /tmp 2>&1 | tee out.log
+
+# E5. Run `ls /nonexistent /tmp > both.log 2>&1` and read `both.log`. Where does the error line appear?
+ls /nonexistent /tmp > both.log 2>&1; cat both.log
+# => The error line comes first: ls reports the missing argument before it lists the directories.
 ```
 
 ### Part F: the log as a tool
@@ -498,9 +514,16 @@ for i in $(seq 1 20); do curl -s localhost:5099/hello/user$i > /dev/null; done
 grep -n 'Now listening on:' /tmp/app.log
 
 # G7. Stop the app (Ctrl-C in terminal 1). What does the last part of the log say about shutdown?
+# => "Application is shutting down..."
 
 # G8. Run it **without** `> /tmp/app.log 2>&1`. Where does the output go, and why can't you follow it from another terminal?
+# => It goes to the terminal of terminal 1 (its stdout is the tty), and another terminal cannot attach to it.
+# => That is why services log to a file or to journald.
+
 # G9. Run it again with only `> /tmp/app.log` (no `2>&1`) and trigger an unhandled error, for example by starting a second copy on the same port. Which output went to the file and which stayed on your screen? Explain what this means for production logs.
+# => The .NET console logger writes to stdout, so its `fail: ... address already in use` message goes to the file.
+# => What stays on the screen is stderr: the unhandled-exception / crash output (stack trace, abort message).
+# => So the log file alone can miss the crash details. Redirect both streams (`2>&1`), or let systemd/journald collect them.
 ```
 
 ### Part H: the file is gone, but the process is not
@@ -509,12 +532,35 @@ Run the app with `> /tmp/app.log 2>&1` again, then:
 
 ```bash
 # H1. Find the app's PID: `pgrep -f tail-demo` (note: there may be two entries, `dotnet run` and the app itself).
+pgrep -f tail-demo
+# => The app process is the child of `dotnet run`.
+
 # H2. `ls -l /proc/<pid>/fd`. Which descriptors are 0, 1 and 2, and where do 1 and 2 point?
+ls -l /proc/<pid>/fd
+# => 0 points to /dev/null or the terminal; 1 and 2 both point to /tmp/app.log.
+
 # H3. `rm /tmp/app.log` while the app is running. Send a few requests. Does the app still work?
+rm /tmp/app.log
+curl -s localhost:5099/hello/Linux
+# => Yes. The app writes to its already-open file descriptor, so it does not notice that the name is gone.
+
 # H4. `ls -l /proc/<pid>/fd` again. What does the `(deleted)` suffix mean?
+ls -l /proc/<pid>/fd
+# => The name is gone, but the process still holds the inode open.
+
 # H5. Read the "deleted" log back with `cat /proc/<pid>/fd/1`. Why does this work?
+cat /proc/<pid>/fd/1
+# => The kernel keeps the inode alive as long as any process holds it open.
+
 # H6. Does `df` show the space as free? Why is a big log that was deleted while the process is running a classic reason for a full disk?
+df -h /tmp
+# => No. df still counts the space, because the inode is not released until the process closes it.
+# => Find such files with: ls -l /proc/*/fd 2>/dev/null | grep deleted
+
 # H7. Recover: restart the app with `> /tmp/app.log 2>&1`, or truncate instead of deleting (`: > /tmp/app.log`). Which is safe to do on a running process?
+: > /tmp/app.log
+# => Truncating is safe: the inode and descriptor stay, only the content goes.
+# => Deleting needs an app restart (or a signal that makes it reopen its logs) to free the space.
 ```
 
 Clean up when you are finished:

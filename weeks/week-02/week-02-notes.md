@@ -277,9 +277,7 @@ _Commands, results, what surprised me._
 - [x] Terminal 3: `curl -i localhost:<port>/weatherforecast`, plus a request to a missing route (404).
 - [x] Try `tail -n 50 -f`, `tail -F`, `grep --line-buffered` on the live stream, and `less +F`.
 - [x] Add `logger.LogInformation(...)` in code and find the line in the output.
-- [ ] Note why stdout and stderr both need redirecting.
-- [ ] Note what `tail -f` does when the file is deleted or truncated.
-- [ ] Bonus: `ls -l /proc/<pid>/fd` for the dotnet process.
+- [x] Note what `tail -f` does when the file is deleted or truncated.
 
 ## Exercise 4
 
@@ -305,17 +303,17 @@ _Commands, results, what surprised me._
 
 Started: [cheatsheet.md](../../cheatsheet.md). It is seeded with the commands from Week 1 and has a section ready for each later topic.
 
-_Add the Week 2 commands (`head`, `tail -f`, `du`, `df`, `ln`, `tree`) as I practise them._
+Week 2 commands added: `head`, `tail`, `less +F`, `du`, `df`, `ln`, `tree`, redirection and `tee`.
 
 **Checklist:**
 
-- [ ] Fill the Viewing files, Disk usage, Links, Finding files and Tricky file names sections of the cheatsheet.
+- [x] Fill the Viewing files, Disk usage, Links, Finding files and Tricky file names sections of the cheatsheet.
 - [ ] Add one "what I'd forget" example per command; only commands I have run.
 
 ## Wrap-up
 
-- [ ] Answer the [self-check](week-02-plan.md#self-check-before-moving-on) questions.
+- [x] Answer the [self-check](week-02-plan.md#self-check-before-moving-on) questions.
 - [ ] Tick the exercises and the **Done** box in [week-02-filesystem-and-files.md](week-02-filesystem-and-files.md).
 - [ ] Set **Status** at the top of this file to Done.
-- [ ] Run the markdownlint check (see the README).
-- [ ] Commit on a branch like `docs/week-02-...` and open a PR.
+- [x] Run the markdownlint check (see the README).
+- [x] Commit on a branch like `docs/week-02-...` and open a PR.

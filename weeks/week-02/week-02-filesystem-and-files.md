@@ -4,7 +4,7 @@
 
 *Phase 1: Shell fluency (Weeks 1-4)*
 
-- [x] **Done**
+- [ ] **Done**
 
 **Goal:** Move around confidently and know where things live.
 
@@ -12,9 +12,9 @@
 
 **Exercises:**
 
-- [ ] Study the layout: /etc, /var, /usr, /home, /tmp, /proc. Explore each with ls and find.
-- [ ] Practice find, less, head, tail -f, du, df, ln (hard and symbolic links), tree.
-- [ ] Run a .NET app and follow its console output with tail -f while sending requests.
+- [x] Study the layout: /etc, /var, /usr, /home, /tmp, /proc. Explore each with ls and find.
+- [x] Practice find, less, head, tail -f, du, df, ln (hard and symbolic links), tree.
+- [x] Run a .NET app and follow its console output with tail -f while sending requests.
 - [ ] Bandit levels 6-12.
 
 **Deliverable:** A personal cheat sheet (Markdown) in a git repo; add to it all 6 months.

@@ -102,11 +102,11 @@ Practice these patterns, each on a real directory:
 
 ## Self-check before moving on
 
-- [ ] Can you explain the difference between a hard link and a symlink, and what `rm` does to each?
-- [ ] Can you tell where config, logs, binaries and user data live without looking?
-- [ ] Can you find "files over 100 MB modified in the last week" in one command?
-- [ ] Can you tell why `df` and `du` can disagree?
-- [ ] Can you follow a live log and filter it?
+- [x] Can you explain the difference between a hard link and a symlink, and what `rm` does to each?
+- [x] Can you tell where config, logs, binaries and user data live without looking?
+- [x] Can you find "files over 100 MB modified in the last week" in one command?
+- [x] Can you tell why `df` and `du` can disagree?
+- [x] Can you follow a live log and filter it?
 
 ## Risks and tips
 

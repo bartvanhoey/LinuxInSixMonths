@@ -121,6 +121,7 @@ Work from inside the folder (`cd ~/tmp/pipes-lab`) for every part.
 - [ ] C5. Run `uniq` on the same input without sorting first. What changes?
 - [ ] C6. Count how many log lines there are per level (`INFO`, `WARN`, `ERROR`), most frequent first.
 - [ ] C7. Sort the sizes `1K`, `1G` and `1M` from largest to smallest with `sort -h`.
+- [ ] C8. From the lines `a`, `b`, `a`, `c` (use `printf`), show only the lines that occur exactly once. Why is the `sort` needed before `uniq -u`? (Bandit 8 pattern.)
 
 ## Part D: `sed`
 
@@ -232,6 +233,7 @@ printf 'a\nb\na\n' | sort | uniq -d                        # C4: a
 printf 'a\nb\na\n' | uniq                                  # C5: nothing is collapsed, because the two a are not neighbours
 cut -d' ' -f2 app.log | sort | uniq -c | sort -rn          # C6: 458 INFO, 73 ERROR, 69 WARN
 printf '1K\n1M\n1G\n' | sort -hr                           # C7: 1G, 1M, 1K
+printf 'a\nb\na\nc\n' | sort | uniq -u                     # C8: b, c (-u keeps only lines that occur once; sort puts duplicates next to each other, uniq only compares neighbours)
 
 # Part D
 sed -n '2s/linux/Linux/p' notes.txt                        # D1: or: sed 's/linux/Linux/' notes.txt | sed -n 2p

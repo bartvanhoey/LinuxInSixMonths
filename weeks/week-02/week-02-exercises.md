@@ -31,9 +31,21 @@ cat < --spaces in this filename--
 # Without quotes the shell splits the name at the spaces, so it redirects from "--spaces" only.
 
 cat < '--spaces in this filename--'
+# or
+cat -- '--spaces in this filename--'
 
 # Read the content of a hidden file called ...hidden-file
 cat < ...hidden-file
+
+# Read the content of the only human-readable file in the folder my-files, ignoring the other files that are binary or empty
+
+file my-files/*
+cat my-files/filename
+
+# in one line, find the only human-readable file in the folder my-files and display its content, ignoring the other files that are binary or empty
+cat "$(file my-files/* | awk -F': ' '$2 ~ /^ASCII text/ {print $1}')"
+
+
 ```
 
 ## Exercise 3: `ls` in depth
@@ -107,6 +119,12 @@ find . -type f -size 1033c ! -executable -exec cat {} +
 
 # Same search, display the contents with all spaces and newlines removed, then end with one newline
 find . -type f -size 1033c ! -executable -exec cat {} + | tr -d ' \n';  echo
+
+# find all files in the entire filesystem owned by bandit7, in group bandit6, and exactly 33 bytes in size, ignoring permission errors
+find / -type f -user bandit7 -group bandit6 -size 33c 2>/dev/null
+
+# Same search, and display the contents of each match
+find / -type f -user bandit7 -group bandit6 -size 33c -exec cat {} \; 2>/dev/null
 
 ```
 
@@ -328,7 +346,7 @@ tail -n 3 app.log
 sed -n '4,6p' app.log
 ```
 
-### Part B: filtering a live stream
+### Part B: filtering a live stream with `grep`
 
 ```bash
 # B1. Follow only the ERROR lines: `tail -f app.log | grep ERROR`.
@@ -347,6 +365,14 @@ tail -f app.log | grep --line-buffered ERROR | grep 'items/1'
 
 # B6. Highlight instead of filter: `tail -f app.log | grep --color=always -E 'ERROR|$'` (the empty `$` alternative keeps every line).
 tail -f app.log | grep --color=always -E 'ERROR|$'
+
+# B7. Search a file for the word "millionth" (case-insensitive) and show the matching lines with line numbers.
+grep -in 'millionth' data.txt
+
+# B8. Show only the word after "millionth" in the matching lines (hint: `awk`).
+awk '{for (i=1; i<NF; i++) if ($i=="millionth") {print $(i+1); exit}}' data.txt
+
+
 ```
 
 ### Part C: when the file changes underneath you

@@ -120,11 +120,11 @@ find . -type f -size 1033c ! -executable -exec cat {} +
 # Same search, display the contents with all spaces and newlines removed, then end with one newline
 find . -type f -size 1033c ! -executable -exec cat {} + | tr -d ' \n';  echo
 
-# find all files in the entire filesystem owned by bandit7, in group bandit6, and exactly 33 bytes in size, ignoring permission errors
-find / -type f -user bandit7 -group bandit6 -size 33c 2>/dev/null
+# find all files in the entire filesystem owned by alice, in group devs, and exactly 33 bytes in size, ignoring permission errors
+find / -type f -user alice -group devs -size 33c 2>/dev/null
 
 # Same search, and display the contents of each match
-find / -type f -user bandit7 -group bandit6 -size 33c -exec cat {} \; 2>/dev/null
+find / -type f -user alice -group devs -size 33c -exec cat {} \; 2>/dev/null
 
 ```
 

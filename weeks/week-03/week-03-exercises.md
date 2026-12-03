@@ -111,6 +111,11 @@ Work from inside the folder (`cd ~/tmp/pipes-lab`) for every part.
 - [ ] B11. Turn `hello world` into upper case with `tr`. Then delete all digits from `a1b2c3`, and squeeze `a   b    c` into single spaces.
 - [ ] B12. Print the first and third column of `people.csv` with `cut`. Then print the log level (the second space-separated field) of the first two lines of `app.log`.
 - [ ] B13. Show the line, word and byte counts of `notes.txt` in one command.
+- [ ] B14. Make a mixed file with `{ head -c 64 /dev/urandom; printf '\n==== secret42\n'; head -c 64 /dev/urandom; } > mixed.bin`. Show only the human-readable strings of it with `strings`, then keep only the line with two or more `=` characters.
+- [ ] B15. From the line `==== secret42`, print only the text after the `=` characters, once with `grep -oP` and `\K`, once with `sed`.
+- [ ] B16. Encode the text `hello linux` with `base64` and save it in `encoded.txt`. Then decode the file again with `base64 -d`.
+- [ ] B17. Decode the base64 text `SGVsbG8gTGludXg=` without creating a file, using `echo` and a pipe. Why does `echo -n` matter when you encode?
+- [ ] B18. With `tr`, rotate every letter of `Hello Linux` by 13 positions (ROT13), keeping the case. Then run the result through the same command again. What do you get, and why?
 
 ## Part C: `sort` and `uniq`
 
@@ -121,7 +126,7 @@ Work from inside the folder (`cd ~/tmp/pipes-lab`) for every part.
 - [ ] C5. Run `uniq` on the same input without sorting first. What changes?
 - [ ] C6. Count how many log lines there are per level (`INFO`, `WARN`, `ERROR`), most frequent first.
 - [ ] C7. Sort the sizes `1K`, `1G` and `1M` from largest to smallest with `sort -h`.
-- [ ] C8. From the lines `a`, `b`, `a`, `c` (use `printf`), show only the lines that occur exactly once. Why is the `sort` needed before `uniq -u`? (Bandit 8 pattern.)
+- [ ] C8. From the lines `a`, `b`, `a`, `c` (use `printf`), show only the lines that occur exactly once. Why is the `sort` needed before `uniq -u`?
 
 ## Part D: `sed`
 
@@ -221,6 +226,16 @@ echo "a   b    c" | tr -s ' '
 cut -d, -f1,3 people.csv                                   # B12
 cut -d' ' -f2 app.log | head -2
 wc notes.txt                                               # B13: lines, words, bytes (7 21 116)
+{ head -c 64 /dev/urandom; printf '\n==== secret42\n'; head -c 64 /dev/urandom; } > mixed.bin
+strings mixed.bin | grep -E '={2,}'                        # B14: strings drops the binary noise, grep keeps the line with ==
+echo '==== secret42' | grep -oP '={2,}\s*\K\S+'            # B15: \K discards everything matched so far, so only secret42 is printed
+echo '==== secret42' | sed -E 's/^=+ *//'                  # B15: or strip the leading = and spaces with sed
+echo 'hello linux' | base64 > encoded.txt                  # B16: aGVsbG8gbGludXgK
+base64 -d encoded.txt                                      # B16: hello linux
+echo 'SGVsbG8gTGludXg=' | base64 -d; echo                  # B17: Hello Linux (the file's trailing newline is part of the data, so it is part of the encoding)
+echo -n 'hello linux' | base64                             # B17: aGVsbG8gbGludXg= (without -n, echo adds a newline that changes the encoded output)
+echo 'Hello Linux' | tr 'A-Za-z' 'N-ZA-Mn-za-m'            # B18: Uryyb Yvahk
+echo 'Uryyb Yvahk' | tr 'A-Za-z' 'N-ZA-Mn-za-m'            # B18: Hello Linux (the alphabet has 26 letters, so rotating by 13 twice returns the original)
 
 # Part C
 sort notes.txt                                             # C1: depends on the locale: with LC_ALL=C all upper case comes first, in en_US.UTF-8 they are mixed

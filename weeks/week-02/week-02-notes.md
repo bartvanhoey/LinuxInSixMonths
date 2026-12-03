@@ -2,7 +2,7 @@
 
 # Week 2 - Filesystem and files: notes
 
-**Status:** In progress
+**Status:** Done
 
 The first directory in the filesystem is called the `root directory` and contains files and subdirectories
 
@@ -279,15 +279,15 @@ stat -c '%a %A' secret.txt   # 600 -rw-------
 
 **Checklist** (session 5; see the [plan](week-02-plan.md#session-5-bandit-6-12-and-wrap-up-exercise-4--deliverable)). Detailed notes go in [bandit.md](../../overthewire/bandit.md): approach and concept only, never passwords.
 
-- [ ] Level 6 → 7
-- [ ] Level 7 → 8
-- [ ] Level 8 → 9
-- [ ] Level 9 → 10
-- [ ] Level 10 → 11
-- [ ] Level 11 → 12
-- [ ] Level 12 → 13
-- [ ] Time-box each level to 30 minutes before looking for hints.
-- [ ] Update the progress table in [overthewire/README.md](../../overthewire/README.md).
+- [x] Level 6 → 7
+- [x] Level 7 → 8
+- [x] Level 8 → 9
+- [x] Level 9 → 10
+- [x] Level 10 → 11
+- [x] Level 11 → 12
+- [x] Level 12 → 13
+- [x] Time-box each level to 30 minutes before looking for hints.
+- [x] Update the progress table in [overthewire/README.md](../../overthewire/README.md).
 
 ## Deliverable
 
@@ -306,6 +306,6 @@ Week 2 commands added: `head`, `tail`, `less +F`, `du`, `df`, `ln`, `tree`, redi
 
 - [x] Answer the [self-check](week-02-plan.md#self-check-before-moving-on) questions.
 - [x] Tick the exercises and the **Done** box in [week-02-filesystem-and-files.md](week-02-filesystem-and-files.md).
-- [ ] Set **Status** at the top of this file to Done.
+- [x] Set **Status** at the top of this file to Done.
 - [x] Run the markdownlint check (see the README).
 - [x] Commit on a branch like `docs/week-02-...` and open a PR.

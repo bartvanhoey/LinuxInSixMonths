@@ -2,6 +2,8 @@
 
 # Linux in 6 Months
 
+**Read it as a website, with a sidebar for all 26 weeks:** [bartvanhoey.github.io/LinuxInSixMonths](https://bartvanhoey.github.io/LinuxInSixMonths/)
+
 A 26-week plan for .NET developers: from daily WSL2 use to running, automating and monitoring production servers.
 
 ## Health Audit

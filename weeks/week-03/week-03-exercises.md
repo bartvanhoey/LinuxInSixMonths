@@ -146,7 +146,7 @@ The `>` operator is used for output redirection in the shell. It takes the outpu
 
 The `tee` command, on the other hand, is used to read from standard input and write to both standard output and one or more files simultaneously. It allows you to see the output of a command on the terminal while also saving it to a file. For example, `ls | tee file.txt` will display the output of `ls` on the terminal and also write it to `file.txt`. If you use `tee -a file.txt`, it will append the output to the file instead of overwriting it.
 
-- [x] A7. Count the words in the text `one two three` with a here-string. 
+- [x] A7. Count the words in the text `one two three` with a here-string.
 
 ```bash
 wc -w <<< "one two three" # 3

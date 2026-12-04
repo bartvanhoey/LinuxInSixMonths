@@ -76,9 +76,9 @@ printf 'TODO docs\n' > src/Lib/Readme.md
 Check it: `wc -l app.log` prints `600 app.log`, and `head -3 app.log` shows lines like this:
 
 ```text
-2026-12-01T10:00:01 INFO GET /weatherforecast 200 187ms
-2026-12-01T10:00:11 INFO GET /weatherforecast 200 109ms
-2026-12-01T10:00:16 INFO GET /weatherforecast 200 108ms
+2026-12-01T10:00:04 ERROR GET /api/users/7 500 1390ms SqlException: deadlock victim
+2026-12-01T10:00:34 INFO GET /api/orders/11 200 104ms
+2026-12-01T10:00:37 INFO GET /api/orders/14 200 44ms
 ```
 
 Work from inside the folder (`cd ~/tmp/pipes-lab`) for every part.

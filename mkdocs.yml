@@ -9,8 +9,8 @@ edit_uri: edit/main/
 docs_dir: .
 site_dir: site
 
-# Drops the README's "Read it as a website" line from the site's home page and
-# points links into reports/ (kept off the site) at GitHub instead.
+# hooks.py drops the README's GitHub-only parts (the "Read it as a website" line
+# and the Health Audit section) from the site's home page.
 hooks:
   - .mkdocs/hooks.py
   # Builds the weekly part of the sidebar from README.md and the week folders.

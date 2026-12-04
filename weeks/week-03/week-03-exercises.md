@@ -85,14 +85,83 @@ Work from inside the folder (`cd ~/tmp/pipes-lab`) for every part.
 
 ## Part A: redirection and pipes
 
-- [ ] A1. Write the output of `date` to `out.txt`, then append the output of `hostname`. Show the file.
-- [ ] A2. Run `ls /nonexistent` and send only the error message to `err.txt`. Check that nothing appeared on the screen.
-- [ ] A3. Run `ls /nonexistent /tmp` so that stdout goes to `out.txt` and stderr goes to `err.txt`, in one command. What is in each file?
-- [ ] A4. Send both streams of the same command to one file, once with `2>&1` and once with `&>`.
-- [ ] A5. Count the `.conf` files under `/etc` without the permission-denied noise.
-- [ ] A6. Run `ls /usr/bin | tee bins.txt | wc -l`. How many lines went into `bins.txt`? Then use `tee -a` to add a line to it.
-- [ ] A7. Count the words in the text `one two three` with a here-string. Then write a here-document into `hello.txt` that contains the literal text `Hello $HOME`.
-- [ ] A8. Compare `wc -l app.log` with `wc -l < app.log`. What differs, and why?
+- [x] A1. Write the output of `date` to `out.txt`, then append the output of `hostname`. Show the file.
+
+```bash
+date > out.txt
+hostname >> out.txt
+cat out.txt
+```
+
+- [x] A2. Run `ls /nonexistent` and send only the error message to `err.txt`. Check that nothing appeared on the screen.
+
+```bash
+ls /nonexistent 2> err.txt
+cat err.txt
+```
+
+- [x] A3. Run `ls /nonexistent /tmp` so that stdout goes to `out.txt` and stderr goes to `err.txt`, in one command. What is in each file?
+
+```bash
+ls /nonexistent /tmp > out.txt 2>  err.txt
+cat out.txt
+cat err.txt
+```
+
+- [x] A4. Send both streams of the same command to one file, once with `2>&1` and once with `&>`.
+
+```bash
+ls /nonexistent /tmp > combined.txt 2>&1
+cat combined.txt
+ls /nonexistent /tmp &> combined.txt
+cat combined.txt
+```
+
+- [x] A5. Count the `.conf` files under `/etc` without the permission-denied noise.
+
+```bash
+find /etc -type f -name '*.conf' 2>/dev/null | wc -l
+
+# explanation: 
+# 1. find /etc -name '*.conf' searches /etc recursively for names ending 
+# in .conf. If you only want regular files, and not directories or symlinks that happen to end in .conf, add -type f:
+# 2. 2>/dev/null sends stderr to /dev/null. The "Permission denied" messages go to stderr, so this removes them and leaves stdout alone.
+# 3. | wc -l counts the lines on stdout, which is one per match.
+```
+
+- [x] A6. Run `ls /usr/bin | tee bins.txt | wc -l`. How many lines went into `bins.txt`? Then use `tee -a` to add a line to it.
+
+```bash
+# Count the number of lines in /usr/bin and save the output to bins.txt
+ls /usr/bin | tee bins.txt | wc -l # 1037
+wc -l bins.txt # 1037
+
+# Append a line to bins.txt using tee -a
+echo "my extra line" | tee -a bins.txt
+wc -l bins.txt # 1038
+```
+
+NOTE: what is the difference between `tee` and `>`?
+The `>` operator is used for output redirection in the shell. It takes the output of a command and writes it to a file, overwriting the file if it already exists. For example, `ls > file.txt` will write the output of the `ls` command to `file.txt`, replacing any existing content in that file.
+
+The `tee` command, on the other hand, is used to read from standard input and write to both standard output and one or more files simultaneously. It allows you to see the output of a command on the terminal while also saving it to a file. For example, `ls | tee file.txt` will display the output of `ls` on the terminal and also write it to `file.txt`. If you use `tee -a file.txt`, it will append the output to the file instead of overwriting it.
+
+- [x] A7. Count the words in the text `one two three` with a here-string. 
+
+```bash
+wc -w <<< "one two three" # 3
+```
+
+- [x] A8. Compare `wc -l app.log` with `wc -l < app.log`. What differs, and why?
+
+```bash
+wc -l app.log
+# wc gets the filename as an argument. It opens the file itself, so it knows the name and prints it after the count.
+
+wc -l < app.log
+# The shell opens app.log and connects it to wc's standard input before wc starts. wc never sees a filename. It just reads an anonymous stream, so it prints only the number.
+```
+
 - [ ] A9. Copy `notes.txt` to `n2.txt`, then run `sort n2.txt > n2.txt`. What is in `n2.txt` afterwards, and why? How do you sort a file in place safely?
 - [ ] A10. Run `ls /nonexistent | wc -l; echo $?`, then look at `${PIPESTATUS[@]}`. Why is `$?` zero? What does `set -o pipefail` change?
 

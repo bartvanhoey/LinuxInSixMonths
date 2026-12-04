@@ -108,6 +108,10 @@ For example, `ls /bin /usr/bin | sort | uniq | less` will list all files in `/bi
 
 The `wc` command counts the number of lines, words, and bytes in a file or input. For example, `ls /bin /usr/bin | wc` will count the number of lines, words, and bytes in the output of the `ls` command.
 
+`wc -l` will only display the number of lines.
+`wc -w` will only display the number of words.
+`wc -c` will only display the number of bytes.
+
 #### grep - Search for patterns in text
 
 The `grep` command searches for patterns in text. It can be used to find specific lines in files or input. For example, `ls /bin /usr/bin | grep "bash"` will search for lines containing "bash" in the output of the `ls` command.

@@ -1,25 +1,32 @@
 """MkDocs hooks for the site build.
 
-- The README links to the published site. That line is useful on GitHub,
-  but on the site itself it would link to the page you are already on,
-  so it is dropped from the home page here.
-- reports/ is kept off the site (see exclude_docs in mkdocs.yml). Links
-  into it are pointed at the file on GitHub, so they still work.
+Two parts of README.md are for GitHub only, so they are dropped from the
+site's home page:
+
+- The "Read it as a website" line: on the site itself it would link to the
+  page you are already on.
+- The "## Health Audit" section, up to the next "## " heading. The full
+  report in reports/ is kept off the site too (see exclude_docs in mkdocs.yml).
 """
 
-import re
+GITHUB_ONLY_SECTIONS = {"## Health Audit"}
 
-REPORTS_LINK = re.compile(r"\]\((?:\./)?reports/")
+
+def _drop_sections(lines, headings):
+    kept, skipping = [], False
+    for line in lines:
+        if line.startswith("## "):
+            skipping = line.strip() in headings
+        if not skipping:
+            kept.append(line)
+    return kept
 
 
 def on_page_markdown(markdown, page, config, files):
     if page.file.src_uri != "README.md":
         return markdown
+    lines = markdown.splitlines(keepends=True)
     if config.site_url:
         site_url = config.site_url.rstrip("/")
-        lines = markdown.splitlines(keepends=True)
-        markdown = "".join(line for line in lines if f"]({site_url}" not in line)
-    if config.repo_url:
-        blob = config.repo_url.rstrip("/") + "/blob/main/reports/"
-        markdown = REPORTS_LINK.sub(f"]({blob}", markdown)
-    return markdown
+        lines = [line for line in lines if f"]({site_url}" not in line]
+    return "".join(_drop_sections(lines, GITHUB_ONLY_SECTIONS))

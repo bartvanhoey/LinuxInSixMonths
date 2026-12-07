@@ -33,3 +33,11 @@ _Commands, results, what surprised me._
 > A file of 15 useful one-liners, each with a one-line explanation.
 
 _Write-up._
+
+## Side notes
+
+### SSH key login to my Raspberry Pi 5
+
+I can log in to my Pi with just `ssh ubuntu-pi5`, with no password and no IP to remember. The alias comes from a `Host` entry in `~/.ssh/config`, and my public key sits in the Pi's `authorized_keys`.
+
+Step by step: [SSH key login to my Raspberry Pi 5 with a `~/.ssh/config` host alias](ssh-key-login-to-ubuntu-pi5.md).

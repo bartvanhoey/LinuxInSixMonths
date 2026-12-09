@@ -122,8 +122,8 @@ cat combined.txt
 ```bash
 find /etc -type f -name '*.conf' 2>/dev/null | wc -l
 
-# explanation: 
-# 1. find /etc -name '*.conf' searches /etc recursively for names ending 
+# explanation:
+# 1. find /etc -name '*.conf' searches /etc recursively for names ending
 # in .conf. If you only want regular files, and not directories or symlinks that happen to end in .conf, add -type f:
 # 2. 2>/dev/null sends stderr to /dev/null. The "Permission denied" messages go to stderr, so this removes them and leaves stdout alone.
 # 3. | wc -l counts the lines on stdout, which is one per match.
@@ -155,97 +155,401 @@ wc -w <<< "one two three" # 3
 - [x] A8. Compare `wc -l app.log` with `wc -l < app.log`. What differs, and why?
 
 ```bash
+# Explain the difference between `wc -l app.log` and `wc -l < app.log`
+
 wc -l app.log
 # wc gets the filename as an argument. It opens the file itself, so it knows the name and prints it after the count.
 
 wc -l < app.log
-# The shell opens app.log and connects it to wc's standard input before wc starts. wc never sees a filename. It just reads an anonymous stream, so it prints only the number.
+# The shell opens app.log and connects it to wc's standard input before wc starts.
+# wc never sees a filename. It just reads an anonymous stream, so it prints only the number.
 ```
 
-- [ ] A9. Copy `notes.txt` to `n2.txt`, then run `sort n2.txt > n2.txt`. What is in `n2.txt` afterwards, and why? How do you sort a file in place safely?
-- [ ] A10. Run `ls /nonexistent | wc -l; echo $?`, then look at `${PIPESTATUS[@]}`. Why is `$?` zero? What does `set -o pipefail` change?
+- [x] A9. Copy `notes.txt` to `n2.txt`, then run `sort n2.txt > n2.txt`. What is in `n2.txt` afterwards, and why? How do you sort a file in place safely?
+
+```bash
+#n2.txt is empty after the sort. why?
+
+# When you run sort n2.txt > n2.txt, this happens in order:
+# 1. the shell sees > n2.txt and opens the file for writing, and empties the file to 0 bytes right away
+# 2. only then the shell start sort n2.txt
+# 3. sort opens n2.txt but file already empty ...
+# 4. sorts writes its sorted output ... nothing ... into n2.txt
+
+# SOLUTION:
+sort -o n2.txt n2.txt
+
+```
 
 ## Part B: `grep`, `tr`, `cut`, `wc`
 
-- [ ] B1. Show the lines of `notes.txt` that contain `linux`, ignoring case.
-- [ ] B2. Show the matching lines of `todo` (any case) with their line numbers.
+- [x] B1. Show the lines of `notes.txt` that contain `linux`, ignoring case.
+
+```bash
+grep -i linux notes.txt
+```
+
+- [x] B2. Show the matching lines of `todo` (any case) with their line numbers.
+
+```bash
+grep -in todo notes.txt
+```
+
 - [ ] B3. Count the lines of `notes.txt` that do **not** contain `todo` (any case).
-- [ ] B4. Find the whole word `the` in `notes.txt`. Which line matches, and why not `The`?
-- [ ] B5. Search `src` recursively for `TODO` and show file name and line number.
-- [ ] B6. Repeat B5 for `.cs` files only, then list only the names of the files that contain `TODO`.
-- [ ] B7. Count the lines in `src` that contain `TODO` or `FIXME`, any case (`-E`).
-- [ ] B8. Extract only the status codes (`404` and `500`) from `app.log` with `-o`, and count how often each appears.
-- [ ] B9. Show the first `ERROR` line with one line of context before and after it.
-- [ ] B10. Count the requests that happened in the last ten minutes of the hour (times `10:50` to `10:59`) using an anchor.
+
+```bash
+grep -vic todo notes.txt
+# or
+grep -vi todo notes.txt | wc -l
+```
+
+- [x] B4. Find the whole word `the` in `notes.txt`. Which line matches, and why not `The`?
+
+```bash
+grep -nw the notes.txt
+```
+
+- [x] B5. Search `src` recursively for `TODO` and show file name and line number.
+
+```bash
+grep -rn TODO src
+```
+
+- [x] B6. Repeat B5 for `.cs` files only, then list only the names of the files that contain `TODO`.
+
+```bash
+# --include limits the search to .cs files
+grep -rn --include='*.cs' TODO src
+```
+
+- [x] B7. Count the lines in `src` that contain `TODO` or `FIXME`, any case (`-E`).
+
+```bash
+# -E turns on extended regular expressions, so | means "or". wc -l counts the lines
+# Keep the quotes around the pattern. Without them, the shell reads | as a pipe.
+grep -rEi 'TODO|FIXME' src | wc -l
+```
+
+- [x] B8. Extract only the status codes (`404` and `500`) from `app.log` with `-o`, and count how often each appears.
+
+```bash
+grep -oE '\b(404|500)\b' app.log | sort | uniq -c
+# -o prints only the matched text instead of the whole line. sort | uniq -c then counts each code:
+# - \b is a word boundary. It stops grep from matching 404 inside a longer number such as 14042.
+# - uniq -c only counts lines that are next to each other, so sort has to run first.
+```
+
+- [x] B9. Show the first `ERROR` line with one line of context before and after it.
+
+```bash
+grep -m 1 -C 1 ERROR app.log
+
+#- -B 1 shows only the line before, and -A 1 only the line after. -C 1 does both.
+# - GNU grep still prints the line after the match, even though -m 1 stops the search there.
+```
+
+- [x] B10. Count the requests that happened in the last ten minutes of the hour (times `10:50` to `10:59`) using an anchor.
+
+```bash
+grep -c '^2026-12-01T10:5' app.log
+# Every line in app.log starts with a timestamp like 2026-12-01T10:53:17. ^ anchors the pattern to the start of the line, and -c counts the matches:
+# 10:5 covers every minute from 10:50 to 10:59. Because of the ^, grep only matches it inside the timestamp, not somewhere later in the line.
+```
+
 - [ ] B11. Turn `hello world` into upper case with `tr`. Then delete all digits from `a1b2c3`, and squeeze `a   b    c` into single spaces.
+
+```bash
+
+```
+
 - [ ] B12. Print the first and third column of `people.csv` with `cut`. Then print the log level (the second space-separated field) of the first two lines of `app.log`.
+
+```bash
+
+```
+
 - [ ] B13. Show the line, word and byte counts of `notes.txt` in one command.
+
+```bash
+
+```
+
 - [ ] B14. Make a mixed file with `{ head -c 64 /dev/urandom; printf '\n==== secret42\n'; head -c 64 /dev/urandom; } > mixed.bin`. Show only the human-readable strings of it with `strings`, then keep only the line with two or more `=` characters.
+
+```bash
+
+```
+
 - [ ] B15. From the line `==== secret42`, print only the text after the `=` characters, once with `grep -oP` and `\K`, once with `sed`.
+
+```bash
+
+```
+
 - [ ] B16. Encode the text `hello linux` with `base64` and save it in `encoded.txt`. Then decode the file again with `base64 -d`.
+
+```bash
+
+```
+
 - [ ] B17. Decode the base64 text `SGVsbG8gTGludXg=` without creating a file, using `echo` and a pipe. Why does `echo -n` matter when you encode?
+
+```bash
+
+```
+
 - [ ] B18. With `tr`, rotate every letter of `Hello Linux` by 13 positions (ROT13), keeping the case. Then run the result through the same command again. What do you get, and why?
 
 ## Part C: `sort` and `uniq`
 
 - [ ] C1. Sort `notes.txt` alphabetically. Which lines come first, and where do the lines starting with a lower case letter go?
+
+```bash
+
+```
+
 - [ ] C2. Sort the numbers `10`, `9` and `100` with a plain `sort`, then with `sort -n`. Why do they differ?
+
+```bash
+
+```
+
 - [ ] C3. Skip the header of `people.csv` and show the best-paid person by sorting on the fourth field.
+
+```bash
+
+```
+
 - [ ] C4. From the lines `a`, `b`, `a` (use `printf`), show unique lines with `sort -u`, then count them with `sort | uniq -c`, and show only the duplicated one with `uniq -d`.
+
+```bash
+
+```
+
 - [ ] C5. Run `uniq` on the same input without sorting first. What changes?
+
+```bash
+
+```
+
 - [ ] C6. Count how many log lines there are per level (`INFO`, `WARN`, `ERROR`), most frequent first.
+
+```bash
+
+```
+
 - [ ] C7. Sort the sizes `1K`, `1G` and `1M` from largest to smallest with `sort -h`.
+
+```bash
+
+```
+
 - [ ] C8. From the lines `a`, `b`, `a`, `c` (use `printf`), show only the lines that occur exactly once. Why is the `sort` needed before `uniq -u`?
 
 ## Part D: `sed`
 
 - [ ] D1. Replace `linux` with `Linux` in the second line of `notes.txt` and print the result (do not change the file).
+
+```bash
+
+```
+
 - [ ] D2. Replace every `o` with `0` in the first line (the `g` flag).
+
+```bash
+
+```
+
 - [ ] D3. Print only lines 2 to 4 of `notes.txt`.
+
+```bash
+
+```
+
 - [ ] D4. Show `notes.txt` without the lines that contain `TODO`. Is `todo` removed too?
+
+```bash
+
+```
+
 - [ ] D5. Copy `notes.txt` to `n3.txt`. Replace `fun` with `great` **in place**, keeping a backup, and use `diff` to see the change.
+
+```bash
+
+```
+
 - [ ] D6. In `app.log`, put a space between each duration number and `ms` (`187ms` becomes `187 ms`) using `-E` and a back-reference. Show the first line.
+
+```bash
+
+```
+
 - [ ] D7. Normalise the endpoints so `/api/items/7` and `/api/items/12` both become `/api/items/ID` (also for `orders` and `users`), then count the requests per endpoint.
+
+```bash
+
+```
+
 - [ ] D8. Print only the `ERROR` lines of the log with `sed -n`.
 
 ## Part E: `awk`
 
 - [ ] E1. Count the log lines per level with `awk` and `uniq -c`.
+
+```bash
+
+```
+
 - [ ] E2. Print the name and salary of the first two people in `people.csv`, without the header.
+
+```bash
+
+```
+
 - [ ] E3. Add up the salaries and print the total and the average.
+
+```bash
+
+```
+
 - [ ] E4. Count the people per team with an associative array.
+
+```bash
+
+```
+
 - [ ] E5. Sum the salaries per team.
+
+```bash
+
+```
+
 - [ ] E6. Print the log lines with a duration over 1500 ms. Why does `$6+0 > 1500` work although `$6` looks like `1585ms`?
+
+```bash
+
+```
+
 - [ ] E7. Count the `ERROR` lines that took longer than 1000 ms.
+
+```bash
+
+```
+
 - [ ] E8. Print `start` before and `<N> lines` after the input, using `BEGIN` and `END`. What is `NR` in the `END` block?
+
+```bash
+
+```
+
 - [ ] E9. Show how many log lines have each number of fields (`NF`). Why do they differ?
 
 ## Part F: `xargs`
 
 - [ ] F1. Count the lines of all `.cs` files under `src` with `find | xargs wc -l`.
+
+```bash
+
+```
+
 - [ ] F2. Print the words `a b c` one per line with `xargs -n 1`.
+
+```bash
+
+```
+
 - [ ] F3. Run `echo file:{}` for every `.cs` file with `xargs -I{}`.
+
+```bash
+
+```
+
 - [ ] F4. Create a file named `my file.txt`. Show that `find . -name 'my*' | xargs ls` fails, then fix it with `-print0` and `-0`. Remove the file again.
+
+```bash
+
+```
+
 - [ ] F5. Do the same job as F1 with `find ... -exec wc -l {} +`. When would you still prefer `xargs`?
 
 ## Part G: log analysis
 
 - [ ] G1. The **top 10 error messages**: the text after the duration on `ERROR` lines, with counts, most frequent first.
+
+```bash
+
+```
+
 - [ ] G2. **Requests per minute**: the three busiest minutes.
+
+```bash
+
+```
+
 - [ ] G3. The **slowest endpoints**: normalise the paths, then show the three with the highest average duration (in ms).
+
+```bash
+
+```
+
 - [ ] G4. Count the requests per status code.
+
+```bash
+
+```
+
 - [ ] G5. The share of requests that were errors, as a percentage with one decimal.
+
+```bash
+
+```
+
 - [ ] G6. The five slowest single requests (time, level, path, duration).
+
+```bash
+
+```
+
 - [ ] G7. The three busiest minutes for `ERROR` lines only.
+
+```bash
+
+```
+
 - [ ] G8. Build one command that prints a summary: total lines, errors, warnings and the slowest duration. Use `awk` only.
 
 ## Part H: process substitution
 
 - [ ] H1. Use `diff <(...) <(...)` to compare the sorted names of `people.csv` (without header) with the sorted lines of `notes.txt`. Why can you not use `|` here?
+
+```bash
+
+```
+
 - [ ] H2. Count the `ERROR` lines with `wc -l <(grep ERROR app.log)`. What name does `wc` print, and why?
+
+```bash
+
+```
+
 - [ ] H3. Use `comm -12` with two process substitutions to list the API areas (`/api/items`, ...) that appear in both the log and the list `/api/items` and `/api/zzz`.
+
+```bash
+
+```
+
 - [ ] H4. Count the `ERROR` lines with a counter in a `while read` loop fed by a pipe. Print the counter after the loop. Is it right?
+
+```bash
+
+```
+
 - [ ] H5. Repeat H4, feeding the loop with `< <(grep ERROR app.log)`. Explain the difference.
+
+```bash
+
+```
+
 - [ ] H6. Print the level and the duration side by side with `paste <(...) <(...)` for the first three lines.
 
 ## Solutions

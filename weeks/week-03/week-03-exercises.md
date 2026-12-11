@@ -195,7 +195,7 @@ grep -i linux notes.txt
 grep -in todo notes.txt
 ```
 
-- [ ] B3. Count the lines of `notes.txt` that do **not** contain `todo` (any case).
+- [x] B3. Count the lines of `notes.txt` that do **not** contain `todo` (any case).
 
 ```bash
 grep -vic todo notes.txt
@@ -256,46 +256,87 @@ grep -c '^2026-12-01T10:5' app.log
 # 10:5 covers every minute from 10:50 to 10:59. Because of the ^, grep only matches it inside the timestamp, not somewhere later in the line.
 ```
 
-- [ ] B11. Turn `hello world` into upper case with `tr`. Then delete all digits from `a1b2c3`, and squeeze `a   b    c` into single spaces.
+- [x] B11. Turn `hello world` into upper case with `tr`. Then delete all digits from `a1b2c3`, and squeeze `a   b    c` into single spaces.
 
 ```bash
+echo "hello world" | tr a-z A-Z    # HELLO WORLD
+# - echo prints "hello world" to stdout, and the pipe | sends it to the stdin of tr.
+# - tr (translate) reads stdin, replaces characters one by one and writes the result to stdout. It never takes a filename, so it is fed through a pipe or <.
+# - a-z is SET1 (the characters to find), A-Z is SET2 (their replacements). Each character maps to the one in the same position: a→A, b→B, … z→Z.
+# - Characters that are not in SET1 (the space, the newline) pass through unchanged.
+# - Locale-safe alternative: tr '[:lower:]' '[:upper:]' (quote it, so the shell does not treat the brackets as a glob).
+# - Bash only, without starting a new process: s="hello world"; echo "${s^^}"
 
+echo "a1b2c3" | tr -d 0-9          # abc: -d deletes every character in the set
+echo "a   b    c" | tr -s ' '      # a b c: -s squeezes repeated spaces into one
 ```
 
-- [ ] B12. Print the first and third column of `people.csv` with `cut`. Then print the log level (the second space-separated field) of the first two lines of `app.log`.
+- [x] B12. Print the first and third column of `people.csv` with `cut`. Then print the log level (the second space-separated field) of the first two lines of `app.log`.
 
 ```bash
-
+cut -d, -f1,3 people.csv
+cut -d' ' -f2 app.log | head -2
 ```
 
-- [ ] B13. Show the line, word and byte counts of `notes.txt` in one command.
+- [x] B13. Show the line, word and byte counts of `notes.txt` in one command.
 
 ```bash
-
+wc notes.txt
+# B13: lines, words, bytes (7 21 116)
+# wc counts newline characters, so a last line without a trailing newline is not counted
+# wc -l, -w, -c show only lines, words or bytes; wc -l < notes.txt prints the number without the file name
 ```
 
-- [ ] B14. Make a mixed file with `{ head -c 64 /dev/urandom; printf '\n==== secret42\n'; head -c 64 /dev/urandom; } > mixed.bin`. Show only the human-readable strings of it with `strings`, then keep only the line with two or more `=` characters.
+- [x] B14. Make a mixed file with `{ head -c 64 /dev/urandom; printf '\n==== secret42\n'; head -c 64 /dev/urandom; } > mixed.bin`. Show only the human-readable strings of it with `strings`, then keep only the line with two or more `=` characters.
 
 ```bash
+{ head -c 64 /dev/urandom; printf '\n==== secret42\n'; head -c 64 /dev/urandom; } > mixed.bin
 
+strings mixed.bin | grep -E '={2,}'
+
+# B14: strings drops the binary noise, grep keeps the line with ==
+# { ...; } groups the commands so > sends all their output to one file: random bytes, a readable line, random bytes
+
+# strings prints every run of 4 or more printable characters, so random bytes can add short noise lines
+# grep -E '={2,}' keeps only lines with 2 or more = in a row; without -E write '=\{2,\}'
+# plain grep on a binary file only prints "Binary file matches", which is why strings goes first
 ```
 
-- [ ] B15. From the line `==== secret42`, print only the text after the `=` characters, once with `grep -oP` and `\K`, once with `sed`.
+- [x] B15. From the line `==== secret42`, print only the text after the `=` characters, once with `grep -oP` and `\K`, once with `sed`.
 
 ```bash
-
+strings mixed.bin | grep -oP '={2,}\s*\K\S+'
+# B15: \K discards everything matched so far, so only secret42 is printed
+# grep -o prints only the matched part of the line, -P turns on Perl regex (needed for \K)
+# ={2,} matches 2 or more =, \s* any spaces, \K "forget what matched so far", \S+ the non-space text after it
+strings mixed.bin | sed -nE 's/^=+ *//p'
+# B15: sed strips the leading = and spaces instead
+# s/^=+ *// replaces one or more = at the start (^=+) plus any spaces ( *) with nothing
+# -n stops sed printing every line, the p flag prints only lines where the substitution happened, so the noise lines are dropped
 ```
 
-- [ ] B16. Encode the text `hello linux` with `base64` and save it in `encoded.txt`. Then decode the file again with `base64 -d`.
+- [x] B16. Encode the text `hello linux` with `base64` and save it in `encoded.txt`. Then decode the file again with `base64 -d`.
 
 ```bash
+echo 'hello linux' | base64 > encoded.txt
+# B16: aGVsbG8gbGludXgK
+base64 -d encoded.txt
+# B16: hello linux
 
+# base64 turns any bytes into text made of A-Z, a-z, 0-9, + and /, with = as padding; every 3 bytes become 4 characters
+# echo adds a newline, so 12 bytes (hello linux + \n) are encoded; the final K is that newline
+# base64 is an encoding, not encryption: anyone can decode it with base64 -d, no key needed
 ```
 
 - [ ] B17. Decode the base64 text `SGVsbG8gTGludXg=` without creating a file, using `echo` and a pipe. Why does `echo -n` matter when you encode?
 
 ```bash
-
+echo 'SGVsbG8gTGludXg=' | base64 -d; echo                  # B17: Hello Linux
+echo -n 'hello linux' | base64                             # B17: aGVsbG8gbGludXg= (without -n: aGVsbG8gbGludXgK)
+# echo sends the encoded text through the pipe, base64 -d decodes it, so no file is needed
+# the encoded text holds no newline, so the output has none either; the extra echo ends the line so the prompt starts on a new one
+# ; runs the next command after the first one finishes, whether it succeeded or not
+# without -n, echo adds a newline that gets encoded too, so the result (and the decoded secret) differs
 ```
 
 - [ ] B18. With `tr`, rotate every letter of `Hello Linux` by 13 positions (ROT13), keeping the case. Then run the result through the same command again. What do you get, and why?

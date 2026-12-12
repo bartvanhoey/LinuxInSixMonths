@@ -328,7 +328,7 @@ base64 -d encoded.txt
 # base64 is an encoding, not encryption: anyone can decode it with base64 -d, no key needed
 ```
 
-- [ ] B17. Decode the base64 text `SGVsbG8gTGludXg=` without creating a file, using `echo` and a pipe. Why does `echo -n` matter when you encode?
+- [x] B17. Decode the base64 text `SGVsbG8gTGludXg=` without creating a file, using `echo` and a pipe. Why does `echo -n` matter when you encode?
 
 ```bash
 echo 'SGVsbG8gTGludXg=' | base64 -d; echo                  # B17: Hello Linux
@@ -339,53 +339,107 @@ echo -n 'hello linux' | base64                             # B17: aGVsbG8gbGludX
 # without -n, echo adds a newline that gets encoded too, so the result (and the decoded secret) differs
 ```
 
-- [ ] B18. With `tr`, rotate every letter of `Hello Linux` by 13 positions (ROT13), keeping the case. Then run the result through the same command again. What do you get, and why?
+- [x] B18. With `tr`, rotate every letter of `Hello Linux` by 13 positions (ROT13), keeping the case. Then run the result through the same command again. What do you get, and why?
+
+```bash
+echo 'Hello Linux' | tr 'A-Za-z' 'N-ZA-Mn-za-m'            # B18: Uryyb Yvahk
+echo 'Uryyb Yvahk' | tr 'A-Za-z' 'N-ZA-Mn-za-m'            # B18: Hello Linux
+# tr swaps each character of the first set for the character at the same position in the second set
+# N-ZA-Mn-za-m is the alphabet starting at N, so A becomes N, M becomes Z and N wraps around to A
+# upper case maps to upper case and lower case to lower case, so the case is kept; the space is in neither set and stays
+# the alphabet has 26 letters, so rotating by 13 twice is a full turn: ROT13 is its own inverse, the same command encodes and decodes
+```
 
 ## Part C: `sort` and `uniq`
 
-- [ ] C1. Sort `notes.txt` alphabetically. Which lines come first, and where do the lines starting with a lower case letter go?
+- [x] C1. Sort `notes.txt` alphabetically. Which lines come first, and where do the lines starting with a lower case letter go?
 
 ```bash
-
+sort notes.txt
+# C1: Linux is fun, Pipes connect commands, TODO: learn awk, The quick brown fox, linux is everywhere, the end, todo: learn sed
+# with the C.UTF-8 locale sort compares character codes: A-Z (65-90) come before a-z (97-122)
+# so the upper case lines come first and the lower case lines go to the end as their own sorted group
+# TODO comes before The because O (79) is lower than h (104)
+# in a locale like en_US.UTF-8 upper and lower case are mixed, so Linux and linux end up next to each other
+LC_ALL=C sort notes.txt                                    # always byte order, whatever the locale
+sort -f notes.txt                                          # -f ignores case, so upper and lower case are mixed
 ```
 
-- [ ] C2. Sort the numbers `10`, `9` and `100` with a plain `sort`, then with `sort -n`. Why do they differ?
+- [x] C2. Sort the numbers `10`, `9` and `100` with a plain `sort`, then with `sort -n`. Why do they differ?
 
 ```bash
-
+printf '10\n9\n100\n' | sort                               # C2: 10, 100, 9 (text order)
+printf '10\n9\n100\n' | sort -n                            # C2: 9, 10, 100 (numeric)
+# plain sort compares the lines as text, character by character, like words in a dictionary
+# 10 and 100 start with 1, which comes before 9, so both go first; 10 is a prefix of 100, so the shorter one comes first
+# sort -n reads the number at the start of each line and compares the values: 9 < 10 < 100
+# use -n whenever a column holds numbers, otherwise 100 ends up before 9
 ```
 
-- [ ] C3. Skip the header of `people.csv` and show the best-paid person by sorting on the fourth field.
+- [x] C3. Skip the header of `people.csv` and show the best-paid person by sorting on the fourth field.
 
 ```bash
-
+tail -n +2 people.csv | sort -t, -k4 -n | tail -1          # C3: Felix,dev,Hamburg,5900
+tail -n +2 people.csv | sort -t, -k4 -nr | head -1         # C3: same result, sorted high to low
+# tail -n +2 prints from line 2 onwards, so the header name,team,city,salary is skipped
+# -t, uses the comma as field separator, -k4 sorts on the fourth field (salary), -n compares the values as numbers
+# all salaries have 4 digits, so text order would work here too, but -n stays correct once a salary like 10000 shows up
+# tail -1 keeps the last line, the highest salary; with -r (reverse) it is the first line, so head -1
+# -k4 means from field 4 to the end of the line; salary is the last field, so -k4,4 (field 4 only) gives the same here
 ```
 
-- [ ] C4. From the lines `a`, `b`, `a` (use `printf`), show unique lines with `sort -u`, then count them with `sort | uniq -c`, and show only the duplicated one with `uniq -d`.
+- [x] C4. From the lines `a`, `b`, `a` (use `printf`), show unique lines with `sort -u`, then count them with `sort | uniq -c`, and show only the duplicated one with `uniq -d`.
 
 ```bash
-
+printf 'a\nb\na\n' | sort -u                               # C4: a, b
+printf 'a\nb\na\n' | sort | uniq -c                        # C4: 2 a, 1 b
+printf 'a\nb\na\n' | sort | uniq -d                        # C4: a
+# printf turns each \n into a newline, so the input is three lines: a, b, a
+# sort -u sorts and keeps one copy of each line, the same as sort | uniq in one command
+# uniq -c puts in front of each line how often it occurs, uniq -d shows only the lines that occur more than once
+# uniq only compares a line with the one right before it, so sort first puts equal lines next to each other
 ```
 
-- [ ] C5. Run `uniq` on the same input without sorting first. What changes?
+- [x] C5. Run `uniq` on the same input without sorting first. What changes?
 
 ```bash
-
+printf 'a\nb\na\n' | uniq                                  # C5: a, b, a (nothing is removed)
+printf 'a\nb\na\n' | uniq -c                               # C5: 1 a, 1 b, 1 a (each a is counted separately)
+printf 'a\na\nb\n' | uniq                                  # C5: a, b (equal lines that are neighbours are collapsed)
+# uniq only compares a line with the one right before it; the two a are separated by b, so it never sees them side by side
+# that is why the usual pattern is sort | uniq: sort puts equal lines next to each other, then uniq can remove or count them
 ```
 
-- [ ] C6. Count how many log lines there are per level (`INFO`, `WARN`, `ERROR`), most frequent first.
+- [x] C6. Count how many log lines there are per level (`INFO`, `WARN`, `ERROR`), most frequent first.
 
 ```bash
-
+cut -d' ' -f2 app.log | sort | uniq -c | sort -rn          # C6: 458 INFO, 73 ERROR, 69 WARN
+# the level is the second field of each line when you split on spaces
+# cut -d' ' -f2 keeps only that field, sort puts equal levels next to each other so uniq -c can count them
+# sort -rn sorts the counts as numbers (-n), highest first (-r)
+# sort | uniq -c | sort -rn is the usual pattern for "count each value, most frequent first"
+awk '{print $2}' app.log | sort | uniq -c | sort -rn       # same result; awk also copes with several spaces in a row, cut does not
 ```
 
-- [ ] C7. Sort the sizes `1K`, `1G` and `1M` from largest to smallest with `sort -h`.
+- [x] C7. Sort the sizes `1K`, `1G` and `1M` from largest to smallest with `sort -h`.
 
 ```bash
-
+printf '1K\n1G\n1M\n' | sort -hr                           # C7: 1G, 1M, 1K
+# -h (human-numeric) understands the size suffixes K < M < G < T, as printed by du -h, ls -lh and df -h
+# -r reverses the order, so the largest comes first
+printf '1K\n1G\n1M\n' | sort -r                            # 1M, 1K, 1G: text order, the letters G < K < M decide
+printf '1K\n1G\n1M\n' | sort -nr                           # 1M, 1K, 1G: -n only reads the 1, all equal, so text order decides again
+du -h ~ 2>/dev/null | sort -hr | head -5                   # typical use: the biggest folders in your home (the first line is the home folder itself)
 ```
 
-- [ ] C8. From the lines `a`, `b`, `a`, `c` (use `printf`), show only the lines that occur exactly once. Why is the `sort` needed before `uniq -u`?
+- [x] C8. From the lines `a`, `b`, `a`, `c` (use `printf`), show only the lines that occur exactly once. Why is the `sort` needed before `uniq -u`?
+
+```bash
+printf 'a\nb\na\nc\n' | sort | uniq -u                     # C8: b, c
+printf 'a\nb\na\nc\n' | uniq -u                            # a, b, a, c: without sort the two a are not neighbours, so each counts as unique
+# uniq -u keeps only the lines that occur once, the opposite of uniq -d
+# uniq only compares a line with the one right before it, so sort must first put the two a next to each other
+```
 
 ## Part D: `sed`
 

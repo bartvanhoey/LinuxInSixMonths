@@ -85,55 +85,55 @@ Work from inside the folder (`cd ~/tmp/pipes-lab`) for every part.
 
 ## Part A: redirection and pipes
 
-- [x] A1. Write the output of `date` to `out.txt`, then append the output of `hostname`. Show the file.
+- [ ] A1. Write the output of `date` to `out.txt`, then append the output of `hostname`. Show the file.
 
 ```bash
 
 ```
 
-- [x] A2. Run `ls /nonexistent` and send only the error message to `err.txt`. Check that nothing appeared on the screen.
+- [ ] A2. Run `ls /nonexistent` and send only the error message to `err.txt`. Check that nothing appeared on the screen.
 
 ```bash
 
 ```
 
-- [x] A3. Run `ls /nonexistent /tmp` so that stdout goes to `out.txt` and stderr goes to `err.txt`, in one command. What is in each file?
+- [ ] A3. Run `ls /nonexistent /tmp` so that stdout goes to `out.txt` and stderr goes to `err.txt`, in one command. What is in each file?
 
 ```bash
 
 ```
 
-- [x] A4. Send both streams of the same command to one file, once with `2>&1` and once with `&>`.
+- [ ] A4. Send both streams of the same command to one file, once with `2>&1` and once with `&>`.
 
 ```bash
 
 ```
 
-- [x] A5. Count the `.conf` files under `/etc` without the permission-denied noise.
+- [ ] A5. Count the `.conf` files under `/etc` without the permission-denied noise.
 
 ```bash
 
 ```
 
-- [x] A6. Run `ls /usr/bin | tee bins.txt | wc -l`. How many lines went into `bins.txt`? Then use `tee -a` to add a line to it.
+- [ ] A6. Run `ls /usr/bin | tee bins.txt | wc -l`. How many lines went into `bins.txt`? Then use `tee -a` to add a line to it.
 
 ```bash
 
 ```
 
-- [x] A7. Count the words in the text `one two three` with a here-string.
+- [ ] A7. Count the words in the text `one two three` with a here-string.
 
 ```bash
 
 ```
 
-- [x] A8. Compare `wc -l app.log` with `wc -l < app.log`. What differs, and why?
+- [ ] A8. Compare `wc -l app.log` with `wc -l < app.log`. What differs, and why?
 
 ```bash
 
 ```
 
-- [x] A9. Copy `notes.txt` to `n2.txt`, then run `sort n2.txt > n2.txt`. What is in `n2.txt` afterwards, and why? How do you sort a file in place safely?
+- [ ] A9. Copy `notes.txt` to `n2.txt`, then run `sort n2.txt > n2.txt`. What is in `n2.txt` afterwards, and why? How do you sort a file in place safely?
 
 ```bash
 
@@ -141,109 +141,109 @@ Work from inside the folder (`cd ~/tmp/pipes-lab`) for every part.
 
 ## Part B: `grep`, `tr`, `cut`, `wc`
 
-- [x] B1. Show the lines of `notes.txt` that contain `linux`, ignoring case.
+- [ ] B1. Show the lines of `notes.txt` that contain `linux`, ignoring case.
 
 ```bash
 
 ```
 
-- [x] B2. Show the matching lines of `todo` (any case) with their line numbers.
+- [ ] B2. Show the matching lines of `todo` (any case) with their line numbers.
 
 ```bash
 
 ```
 
-- [x] B3. Count the lines of `notes.txt` that do **not** contain `todo` (any case).
+- [ ] B3. Count the lines of `notes.txt` that do **not** contain `todo` (any case).
 
 ```bash
 
 ```
 
-- [x] B4. Find the whole word `the` in `notes.txt`. Which line matches, and why not `The`?
+- [ ] B4. Find the whole word `the` in `notes.txt`. Which line matches, and why not `The`?
 
 ```bash
 
 ```
 
-- [x] B5. Search `src` recursively for `TODO` and show file name and line number.
+- [ ] B5. Search `src` recursively for `TODO` and show file name and line number.
 
 ```bash
 
 ```
 
-- [x] B6. Repeat B5 for `.cs` files only, then list only the names of the files that contain `TODO`.
+- [ ] B6. Repeat B5 for `.cs` files only, then list only the names of the files that contain `TODO`.
 
 ```bash
 
 ```
 
-- [x] B7. Count the lines in `src` that contain `TODO` or `FIXME`, any case (`-E`).
+- [ ] B7. Count the lines in `src` that contain `TODO` or `FIXME`, any case (`-E`).
 
 ```bash
 
 ```
 
-- [x] B8. Extract only the status codes (`404` and `500`) from `app.log` with `-o`, and count how often each appears.
+- [ ] B8. Extract only the status codes (`404` and `500`) from `app.log` with `-o`, and count how often each appears.
 
 ```bash
 
 ```
 
-- [x] B9. Show the first `ERROR` line with one line of context before and after it.
+- [ ] B9. Show the first `ERROR` line with one line of context before and after it.
 
 ```bash
 
 ```
 
-- [x] B10. Count the requests that happened in the last ten minutes of the hour (times `10:50` to `10:59`) using an anchor.
+- [ ] B10. Count the requests that happened in the last ten minutes of the hour (times `10:50` to `10:59`) using an anchor.
 
 ```bash
 
 ```
 
-- [x] B11. Turn `hello world` into upper case with `tr`. Then delete all digits from `a1b2c3`, and squeeze `a   b    c` into single spaces.
+- [ ] B11. Turn `hello world` into upper case with `tr`. Then delete all digits from `a1b2c3`, and squeeze `a   b    c` into single spaces.
 
 ```bash
 
 ```
 
-- [x] B12. Print the first and third column of `people.csv` with `cut`. Then print the log level (the second space-separated field) of the first two lines of `app.log`.
+- [ ] B12. Print the first and third column of `people.csv` with `cut`. Then print the log level (the second space-separated field) of the first two lines of `app.log`.
 
 ```bash
 
 ```
 
-- [x] B13. Show the line, word and byte counts of `notes.txt` in one command.
+- [ ] B13. Show the line, word and byte counts of `notes.txt` in one command.
 
 ```bash
 
 ```
 
-- [x] B14. Make a mixed file with `{ head -c 64 /dev/urandom; printf '\n==== secret42\n'; head -c 64 /dev/urandom; } > mixed.bin`. Show only the human-readable strings of it with `strings`, then keep only the line with two or more `=` characters.
+- [ ] B14. Make a mixed file with `{ head -c 64 /dev/urandom; printf '\n==== secret42\n'; head -c 64 /dev/urandom; } > mixed.bin`. Show only the human-readable strings of it with `strings`, then keep only the line with two or more `=` characters.
 
 ```bash
 
 ```
 
-- [x] B15. From the line `==== secret42`, print only the text after the `=` characters, once with `grep -oP` and `\K`, once with `sed`.
+- [ ] B15. From the line `==== secret42`, print only the text after the `=` characters, once with `grep -oP` and `\K`, once with `sed`.
 
 ```bash
 
 ```
 
-- [x] B16. Encode the text `hello linux` with `base64` and save it in `encoded.txt`. Then decode the file again with `base64 -d`.
+- [ ] B16. Encode the text `hello linux` with `base64` and save it in `encoded.txt`. Then decode the file again with `base64 -d`.
 
 ```bash
 
 ```
 
-- [x] B17. Decode the base64 text `SGVsbG8gTGludXg=` without creating a file, using `echo` and a pipe. Why does `echo -n` matter when you encode?
+- [ ] B17. Decode the base64 text `SGVsbG8gTGludXg=` without creating a file, using `echo` and a pipe. Why does `echo -n` matter when you encode?
 
 ```bash
 
 ```
 
-- [x] B18. With `tr`, rotate every letter of `Hello Linux` by 13 positions (ROT13), keeping the case. Then run the result through the same command again. What do you get, and why?
+- [ ] B18. With `tr`, rotate every letter of `Hello Linux` by 13 positions (ROT13), keeping the case. Then run the result through the same command again. What do you get, and why?
 
 ```bash
 
@@ -251,49 +251,49 @@ Work from inside the folder (`cd ~/tmp/pipes-lab`) for every part.
 
 ## Part C: `sort` and `uniq`
 
-- [x] C1. Sort `notes.txt` alphabetically. Which lines come first, and where do the lines starting with a lower case letter go?
+- [ ] C1. Sort `notes.txt` alphabetically. Which lines come first, and where do the lines starting with a lower case letter go?
 
 ```bash
 
 ```
 
-- [x] C2. Sort the numbers `10`, `9` and `100` with a plain `sort`, then with `sort -n`. Why do they differ?
+- [ ] C2. Sort the numbers `10`, `9` and `100` with a plain `sort`, then with `sort -n`. Why do they differ?
 
 ```bash
 
 ```
 
-- [x] C3. Skip the header of `people.csv` and show the best-paid person by sorting on the fourth field.
+- [ ] C3. Skip the header of `people.csv` and show the best-paid person by sorting on the fourth field.
 
 ```bash
 
 ```
 
-- [x] C4. From the lines `a`, `b`, `a` (use `printf`), show unique lines with `sort -u`, then count them with `sort | uniq -c`, and show only the duplicated one with `uniq -d`.
+- [ ] C4. From the lines `a`, `b`, `a` (use `printf`), show unique lines with `sort -u`, then count them with `sort | uniq -c`, and show only the duplicated one with `uniq -d`.
 
 ```bash
 
 ```
 
-- [x] C5. Run `uniq` on the same input without sorting first. What changes?
+- [ ] C5. Run `uniq` on the same input without sorting first. What changes?
 
 ```bash
 
 ```
 
-- [x] C6. Count how many log lines there are per level (`INFO`, `WARN`, `ERROR`), most frequent first.
+- [ ] C6. Count how many log lines there are per level (`INFO`, `WARN`, `ERROR`), most frequent first.
 
 ```bash
 
 ```
 
-- [x] C7. Sort the sizes `1K`, `1G` and `1M` from largest to smallest with `sort -h`.
+- [ ] C7. Sort the sizes `1K`, `1G` and `1M` from largest to smallest with `sort -h`.
 
 ```bash
 
 ```
 
-- [x] C8. From the lines `a`, `b`, `a`, `c` (use `printf`), show only the lines that occur exactly once. Why is the `sort` needed before `uniq -u`?
+- [ ] C8. From the lines `a`, `b`, `a`, `c` (use `printf`), show only the lines that occur exactly once. Why is the `sort` needed before `uniq -u`?
 
 ```bash
 
@@ -301,49 +301,49 @@ Work from inside the folder (`cd ~/tmp/pipes-lab`) for every part.
 
 ## Part D: `sed`
 
-- [x] D1. Replace `linux` with `Linux` in the second line of `notes.txt` and print the result (do not change the file).
+- [ ] D1. Replace `linux` with `Linux` in the second line of `notes.txt` and print the result (do not change the file).
 
 ```bash
 
 ```
 
-- [x] D2. Replace every `o` with `0` in the first line (the `g` flag).
+- [ ] D2. Replace every `o` with `0` in the first line (the `g` flag).
 
 ```bash
 
 ```
 
-- [x] D3. Print only lines 2 to 4 of `notes.txt`.
+- [ ] D3. Print only lines 2 to 4 of `notes.txt`.
 
 ```bash
 
 ```
 
-- [x] D4. Show `notes.txt` without the lines that contain `TODO`. Is `todo` removed too?
+- [ ] D4. Show `notes.txt` without the lines that contain `TODO`. Is `todo` removed too?
 
 ```bash
 
 ```
 
-- [x] D5. Copy `notes.txt` to `n3.txt`. Replace `fun` with `great` **in place**, keeping a backup, and use `diff` to see the change.
+- [ ] D5. Copy `notes.txt` to `n3.txt`. Replace `fun` with `great` **in place**, keeping a backup, and use `diff` to see the change.
 
 ```bash
 
 ```
 
-- [x] D6. In `app.log`, put a space between each duration number and `ms` (`187ms` becomes `187 ms`) using `-E` and a back-reference. Show the first line.
+- [ ] D6. In `app.log`, put a space between each duration number and `ms` (`187ms` becomes `187 ms`) using `-E` and a back-reference. Show the first line.
 
 ```bash
 
 ```
 
-- [x] D7. Normalise the endpoints so `/api/items/7` and `/api/items/12` both become `/api/items/ID` (also for `orders` and `users`), then count the requests per endpoint.
+- [ ] D7. Normalise the endpoints so `/api/items/7` and `/api/items/12` both become `/api/items/ID` (also for `orders` and `users`), then count the requests per endpoint.
 
 ```bash
 
 ```
 
-- [x] D8. Print only the `ERROR` lines of the log with `sed -n`.
+- [ ] D8. Print only the `ERROR` lines of the log with `sed -n`.
 
 ```bash
 
@@ -351,55 +351,55 @@ Work from inside the folder (`cd ~/tmp/pipes-lab`) for every part.
 
 ## Part E: `awk`
 
-- [x] E1. Count the log lines per level with `awk` and `uniq -c`.
+- [ ] E1. Count the log lines per level with `awk` and `uniq -c`.
 
 ```bash
 
 ```
 
-- [x] E2. Print the name and salary of the first two people in `people.csv`, without the header.
+- [ ] E2. Print the name and salary of the first two people in `people.csv`, without the header.
 
 ```bash
 
 ```
 
-- [x] E3. Add up the salaries and print the total and the average.
+- [ ] E3. Add up the salaries and print the total and the average.
 
 ```bash
 
 ```
 
-- [x] E4. Count the people per team with an associative array.
+- [ ] E4. Count the people per team with an associative array.
 
 ```bash
 
 ```
 
-- [x] E5. Sum the salaries per team.
+- [ ] E5. Sum the salaries per team.
 
 ```bash
 
 ```
 
-- [x] E6. Print the log lines with a duration over 1500 ms. Why does `$6+0 > 1500` work although `$6` looks like `1585ms`?
+- [ ] E6. Print the log lines with a duration over 1500 ms. Why does `$6+0 > 1500` work although `$6` looks like `1585ms`?
 
 ```bash
 
 ```
 
-- [x] E7. Count the `ERROR` lines that took longer than 1000 ms.
+- [ ] E7. Count the `ERROR` lines that took longer than 1000 ms.
 
 ```bash
 
 ```
 
-- [x] E8. Print `start` before and `<N> lines` after the input, using `BEGIN` and `END`. What is `NR` in the `END` block?
+- [ ] E8. Print `start` before and `<N> lines` after the input, using `BEGIN` and `END`. What is `NR` in the `END` block?
 
 ```bash
 
 ```
 
-- [x] E9. Show how many log lines have each number of fields (`NF`). Why do they differ?
+- [ ] E9. Show how many log lines have each number of fields (`NF`). Why do they differ?
 
 ```bash
 
@@ -407,31 +407,31 @@ Work from inside the folder (`cd ~/tmp/pipes-lab`) for every part.
 
 ## Part F: `xargs`
 
-- [x] F1. Count the lines of all `.cs` files under `src` with `find | xargs wc -l`.
+- [ ] F1. Count the lines of all `.cs` files under `src` with `find | xargs wc -l`.
 
 ```bash
 
 ```
 
-- [x] F2. Print the words `a b c` one per line with `xargs -n 1`.
+- [ ] F2. Print the words `a b c` one per line with `xargs -n 1`.
 
 ```bash
 
 ```
 
-- [x] F3. Run `echo file:{}` for every `.cs` file with `xargs -I{}`.
+- [ ] F3. Run `echo file:{}` for every `.cs` file with `xargs -I{}`.
 
 ```bash
 
 ```
 
-- [x] F4. Create a file named `my file.txt`. Show that `find . -name 'my*' | xargs ls` fails, then fix it with `-print0` and `-0`. Remove the file again.
+- [ ] F4. Create a file named `my file.txt`. Show that `find . -name 'my*' | xargs ls` fails, then fix it with `-print0` and `-0`. Remove the file again.
 
 ```bash
 
 ```
 
-- [x] F5. Do the same job as F1 with `find ... -exec wc -l {} +`. When would you still prefer `xargs`?
+- [ ] F5. Do the same job as F1 with `find ... -exec wc -l {} +`. When would you still prefer `xargs`?
 
 ```bash
 
@@ -439,49 +439,49 @@ Work from inside the folder (`cd ~/tmp/pipes-lab`) for every part.
 
 ## Part G: log analysis
 
-- [x] G1. The **top 10 error messages**: the text after the duration on `ERROR` lines, with counts, most frequent first.
+- [ ] G1. The **top 10 error messages**: the text after the duration on `ERROR` lines, with counts, most frequent first.
 
 ```bash
 
 ```
 
-- [x] G2. **Requests per minute**: the three busiest minutes.
+- [ ] G2. **Requests per minute**: the three busiest minutes.
 
 ```bash
 
 ```
 
-- [x] G3. The **slowest endpoints**: normalise the paths, then show the three with the highest average duration (in ms).
+- [ ] G3. The **slowest endpoints**: normalise the paths, then show the three with the highest average duration (in ms).
 
 ```bash
 
 ```
 
-- [x] G4. Count the requests per status code.
+- [ ] G4. Count the requests per status code.
 
 ```bash
 
 ```
 
-- [x] G5. The share of requests that were errors, as a percentage with one decimal.
+- [ ] G5. The share of requests that were errors, as a percentage with one decimal.
 
 ```bash
 
 ```
 
-- [x] G6. The five slowest single requests (time, level, path, duration).
+- [ ] G6. The five slowest single requests (time, level, path, duration).
 
 ```bash
 
 ```
 
-- [x] G7. The three busiest minutes for `ERROR` lines only.
+- [ ] G7. The three busiest minutes for `ERROR` lines only.
 
 ```bash
 
 ```
 
-- [x] G8. Build one command that prints a summary: total lines, errors, warnings and the slowest duration. Use `awk` only.
+- [ ] G8. Build one command that prints a summary: total lines, errors, warnings and the slowest duration. Use `awk` only.
 
 ```bash
 
@@ -489,37 +489,37 @@ Work from inside the folder (`cd ~/tmp/pipes-lab`) for every part.
 
 ## Part H: process substitution
 
-- [x] H1. Use `diff <(...) <(...)` to compare the sorted names of `people.csv` (without header) with the sorted lines of `notes.txt`. Why can you not use `|` here?
+- [ ] H1. Use `diff <(...) <(...)` to compare the sorted names of `people.csv` (without header) with the sorted lines of `notes.txt`. Why can you not use `|` here?
 
 ```bash
 
 ```
 
-- [x] H2. Count the `ERROR` lines with `wc -l <(grep ERROR app.log)`. What name does `wc` print, and why?
+- [ ] H2. Count the `ERROR` lines with `wc -l <(grep ERROR app.log)`. What name does `wc` print, and why?
 
 ```bash
 
 ```
 
-- [x] H3. Use `comm -12` with two process substitutions to list the API areas (`/api/items`, ...) that appear in both the log and the list `/api/items` and `/api/zzz`.
+- [ ] H3. Use `comm -12` with two process substitutions to list the API areas (`/api/items`, ...) that appear in both the log and the list `/api/items` and `/api/zzz`.
 
 ```bash
 
 ```
 
-- [x] H4. Count the `ERROR` lines with a counter in a `while read` loop fed by a pipe. Print the counter after the loop. Is it right?
+- [ ] H4. Count the `ERROR` lines with a counter in a `while read` loop fed by a pipe. Print the counter after the loop. Is it right?
 
 ```bash
 
 ```
 
-- [x] H5. Repeat H4, feeding the loop with `< <(grep ERROR app.log)`. Explain the difference.
+- [ ] H5. Repeat H4, feeding the loop with `< <(grep ERROR app.log)`. Explain the difference.
 
 ```bash
 
 ```
 
-- [x] H6. Print the level and the duration side by side with `paste <(...) <(...)` for the first three lines.
+- [ ] H6. Print the level and the duration side by side with `paste <(...) <(...)` for the first three lines.
 
 ```bash
 

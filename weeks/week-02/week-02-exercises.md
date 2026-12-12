@@ -4,31 +4,31 @@ Try each task yourself first; the solutions are in [week-02-solutions.md](week-0
 
 ## Exercise 1: layout tour (`/etc`)
 
-- [ ] List the first 10 entries in the /etc directory.
+- [ ] 1.1. List the first 10 entries in the /etc directory.
 
 ```bash
 
 ```
 
-- [ ] Show the first 10 lines of /etc/passwd, a system file containing basic account information, such as usernames and assigned user IDs.
+- [ ] 1.2. Show the first 10 lines of /etc/passwd, a system file containing basic account information, such as usernames and assigned user IDs.
 
 ```bash
 
 ```
 
-- [ ] Show the first 20 lines of /etc/passwd instead.
+- [ ] 1.3. Show the first 20 lines of /etc/passwd instead.
 
 ```bash
 
 ```
 
-- [ ] Count all .conf files under /etc, ignoring permission errors
+- [ ] 1.4. Count all .conf files under /etc, ignoring permission errors
 
 ```bash
 
 ```
 
-- [ ] Count all .conf files under /etc, ignoring permission errors, and show the first 10 matches
+- [ ] 1.5. Count all .conf files under /etc, ignoring permission errors, and show the first 10 matches
 
 ```bash
 
@@ -36,31 +36,31 @@ Try each task yourself first; the solutions are in [week-02-solutions.md](week-0
 
 ## Exercise 2: tricky file names
 
-- [ ] Read the content of the file called -
+- [ ] 2.1. Read the content of the file called -
 
 ```bash
 
 ```
 
-- [ ] Read the content of the file called --spaces in this filename-- What happens without quotes, and why?
+- [ ] 2.2. Read the content of the file called --spaces in this filename-- What happens without quotes, and why?
 
 ```bash
 
 ```
 
-- [ ] Read the content of a hidden file called ...hidden-file
+- [ ] 2.3. Read the content of a hidden file called ...hidden-file
 
 ```bash
 
 ```
 
-- [ ] Read the content of the only human-readable file in the folder my-files, ignoring the other files that are binary or empty
+- [ ] 2.4. Read the content of the only human-readable file in the folder my-files, ignoring the other files that are binary or empty
 
 ```bash
 
 ```
 
-- [ ] In one line, find the only human-readable file in the folder my-files and display its content, ignoring the other files that are binary or empty
+- [ ] 2.5. In one line, find the only human-readable file in the folder my-files and display its content, ignoring the other files that are binary or empty
 
 ```bash
 
@@ -68,49 +68,49 @@ Try each task yourself first; the solutions are in [week-02-solutions.md](week-0
 
 ## Exercise 3: `ls` in depth
 
-- [ ] List all files in the current directory, including hidden files, and show their inode numbers
+- [ ] 3.1. List all files in the current directory, including hidden files, and show their inode numbers
 
 ```bash
 
 ```
 
-- [ ] List all files in the current directory, including hidden files, and show their inode numbers, sorted by inode number
+- [ ] 3.2. List all files in the current directory, including hidden files, and show their inode numbers, sorted by inode number
 
 ```bash
 
 ```
 
-- [ ] List both the user's home directory (symbolized by the “~” character) and the /usr directory:
+- [ ] 3.3. List both the user's home directory (symbolized by the “~” character) and the /usr directory:
 
 ```bash
 
 ```
 
-- [ ] List entries in the current directory as a detailed, time-sorted list, from oldest to newest.
+- [ ] 3.4. List entries in the current directory as a detailed, time-sorted list, from oldest to newest.
 
 ```bash
 
 ```
 
-- [ ] Counts the number of entries displayed in /usr/bin.
+- [ ] 3.5. Counts the number of entries displayed in /usr/bin.
 
 ```bash
 
 ```
 
-- [ ] Display details in long format for entries in three system directories
+- [ ] 3.6. Display details in long format for entries in three system directories
 
 ```bash
 
 ```
 
-- [ ] List all files in the user's home directory, including hidden files, in long format
+- [ ] 3.7. List all files in the user's home directory, including hidden files, in long format
 
 ```bash
 
 ```
 
-- [ ] List the details of the /tmp directory itself, not its contents
+- [ ] 3.8. List the details of the /tmp directory itself, not its contents
 
 ```bash
 
@@ -120,19 +120,19 @@ Try each task yourself first; the solutions are in [week-02-solutions.md](week-0
 
 `du` stands for disk usage. It reports how much disk space files and directories take up, and it walks the directory tree recursively.
 
-- [ ] Show the disk usage of ~/src directory inside the user's home directory, in human-readable format (e.g., KB, MB, GB):
+- [ ] 4.1. Show the disk usage of ~/src directory inside the user's home directory, in human-readable format (e.g., KB, MB, GB):
 
 ```bash
 
 ```
 
-- [ ] Sizes of everything in /var, hiding permission errors
+- [ ] 4.2. Sizes of everything in /var, hiding permission errors
 
 ```bash
 
 ```
 
-- [ ] 10 biggest files and directories under here
+- [ ] 4.3. 10 biggest files and directories under here
 
 ```bash
 
@@ -142,13 +142,13 @@ Try each task yourself first; the solutions are in [week-02-solutions.md](week-0
 
 `df` stands for disk free. It reports free and used space per mounted filesystem, not per directory like du.
 
-- [ ] Show all mounted filesystems with sizes in human-readable format (e.g., KB, MB, GB)
+- [ ] 5.1. Show all mounted filesystems with sizes in human-readable format (e.g., KB, MB, GB)
 
 ```bash
 
 ```
 
-- [ ] Same, and also show the filesystem type (in WSL the Windows drives appear as 9p or drvfs)
+- [ ] 5.2. Same, and also show the filesystem type (in WSL the Windows drives appear as 9p or drvfs)
 
 ```bash
 
@@ -156,37 +156,37 @@ Try each task yourself first; the solutions are in [week-02-solutions.md](week-0
 
 ## Exercise 6: `find` in depth
 
-- [ ] Find all files in the current directory & subdirectories exactly 1033 bytes and not executable
+- [ ] 6.1. Find all files in the current directory & subdirectories exactly 1033 bytes and not executable
 
 ```bash
 
 ```
 
-- [ ] Same search, and show the file type of each match (to check which one is human-readable text)
+- [ ] 6.2. Same search, and show the file type of each match (to check which one is human-readable text)
 
 ```bash
 
 ```
 
-- [ ] Same search, and display the contents of each match
+- [ ] 6.3. Same search, and display the contents of each match
 
 ```bash
 
 ```
 
-- [ ] Same search, display the contents with all spaces and newlines removed, then end with one newline
+- [ ] 6.4. Same search, display the contents with all spaces and newlines removed, then end with one newline
 
 ```bash
 
 ```
 
-- [ ] Find all files in the entire filesystem owned by alice, in group devs, and exactly 33 bytes in size, ignoring permission errors
+- [ ] 6.5. Find all files in the entire filesystem owned by alice, in group devs, and exactly 33 bytes in size, ignoring permission errors
 
 ```bash
 
 ```
 
-- [ ] Same search, and display the contents of each match
+- [ ] 6.6. Same search, and display the contents of each match
 
 ```bash
 

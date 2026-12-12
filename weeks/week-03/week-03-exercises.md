@@ -443,28 +443,45 @@ printf 'a\nb\na\nc\n' | uniq -u                            # a, b, a, c: without
 
 ## Part D: `sed`
 
-- [ ] D1. Replace `linux` with `Linux` in the second line of `notes.txt` and print the result (do not change the file).
+- [x] D1. Replace `linux` with `Linux` in the second line of `notes.txt` and print the result (do not change the file).
 
 ```bash
-
+sed -n '2s/linux/Linux/p' notes.txt                        # D1: Linux is everywhere
+sed '2s/linux/Linux/' notes.txt                            # D1: the whole file, with only line 2 changed
+# s/linux/Linux/ replaces the first linux on a line with Linux; the 2 in front is an address, so only line 2 is changed
+# -n stops sed printing every line, the p flag prints the line only when the substitution happened
+# without -i sed never touches the file, it only writes the result to the screen
 ```
 
-- [ ] D2. Replace every `o` with `0` in the first line (the `g` flag).
+- [x] D2. Replace every `o` with `0` in the first line (the `g` flag).
 
 ```bash
-
+sed -n '1s/o/0/gp' notes.txt                               # D2: no output: line 1 (Linux is fun) has no o, so nothing is replaced
+sed -n '6s/o/0/p' notes.txt                                # D2: The quick br0wn fox (line 6 has two o; without g only the first changes)
+sed -n '6s/o/0/gp' notes.txt                               # D2: The quick br0wn f0x (with g every o on the line changes)
+# s/o/0/ replaces only the first match on each line, 
+# the g flag (global) replaces every match on the line
+# the number in front is the address, the line the command works on; 
+# -n with p prints only lines where a substitution happened
 ```
 
-- [ ] D3. Print only lines 2 to 4 of `notes.txt`.
+- [x] D3. Print only lines 2 to 4 of `notes.txt`.
 
 ```bash
-
+sed -n '2,4p' notes.txt                                    # D3: linux is everywhere, TODO: learn awk, todo: learn sed
+# 2,4 is an address range: from line 2 up to and including line 4
+# p prints the lines in the range;
+# -n stops the automatic printing, otherwise every line is printed and lines 2-4 twice
 ```
 
-- [ ] D4. Show `notes.txt` without the lines that contain `TODO`. Is `todo` removed too?
+- [x] D4. Show `notes.txt` without the lines that contain `TODO`. Is `todo` removed too?
 
 ```bash
-
+sed '/TODO/d' notes.txt                                    # D4: every line except TODO: learn awk
+# /TODO/ is a pattern address: the command runs only on lines that contain TODO
+# d deletes those lines from the output, the other lines are printed as usual
+# todo: learn sed stays: sed patterns are case sensitive
+# the I flag makes the pattern case insensitive (GNU sed): sed '/TODO/Id' removes both
 ```
 
 - [ ] D5. Copy `notes.txt` to `n3.txt`. Replace `fun` with `great` **in place**, keeping a backup, and use `diff` to see the change.

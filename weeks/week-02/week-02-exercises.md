@@ -136,9 +136,8 @@ touch -d '5 minutes ago'  fresh.log
 
 cd /tmp/find-lab
 
-# Check it worked: How many entries are in /tmp/find-lab.
- `find /tmp/find-lab | wc -l`
-# should print a number above 30.
+# Check it worked: count the entries in /tmp/find-lab. It should print a number above 30.
+find /tmp/find-lab | wc -l
 ```
 
 ### Part A: name and type

@@ -271,6 +271,124 @@ echo 'Uryyb Yvahk' | tr 'A-Za-z' 'N-ZA-Mn-za-m'            # B18: Hello Linux
 # the alphabet has 26 letters, so rotating by 13 twice is a full turn: ROT13 is its own inverse, the same command encodes and decodes
 ```
 
+## Part B2: regular expressions
+
+- **R1.** The any character: show the lines of `notes.txt` that contain `t`, then any one character, then `e`. Why does `The quick brown fox` not match?
+
+```bash
+grep 't.e' notes.txt                                       # R1: the end
+# . matches exactly one character, any character: here the h of the
+# The quick brown fox has the, but with an upper case T, and grep is case sensitive without -i
+```
+
+- **R2.** Run `grep -c '.' app.log` and `grep -c '\.' app.log`. Why are the counts so different?
+
+```bash
+grep -c '.' app.log                                        # R2: 600
+grep -c '\.' app.log                                       # R2: 0
+# '.' matches any character, so every line that is not empty matches: all 600
+# '\.' escapes the dot, so it matches only a real dot, and the log lines contain none
+# the same trap catches file names: grep 'app.log' also matches applog or app-log
+```
+
+- **R3.** Anchors: count the lines of `app.log` that end with `ms`. Which log level do they belong to, and why?
+
+```bash
+grep -c 'ms$' app.log                                      # R3: 458
+# $ anchors the pattern to the end of the line
+# 458 is the number of INFO lines: they have no message, so the duration (like 104ms) is the last field
+# WARN and ERROR lines end with their message, such as Not found
+```
+
+- **R4.** Bracket expressions: show the people in `people.csv` whose name starts with a letter from `A` to `D`.
+
+```bash
+grep '^[A-D]' people.csv                                   # R4: Anna, Ben, Carla, David
+# [A-D] matches one character in the range A to D; ^ anchors it to the start of the line
+# the header name,team,... starts with a lower case n, so it does not match
+```
+
+- **R5.** Negation: show the lines of `notes.txt` that do **not** start with an upper case letter, using a bracket expression. How is this different from `grep -v '^[A-Z]'`?
+
+```bash
+grep '^[^A-Z]' notes.txt                                   # R5: linux is everywhere, todo: learn sed, the end
+# a ^ right after [ negates the set: [^A-Z] is one character that is not A to Z
+# the first ^ (outside the brackets) is still the start-of-line anchor
+# [^A-Z] needs a character to be there, so an empty line does not match;
+# grep -v '^[A-Z]' prints every line that does not match, empty lines included
+```
+
+- **R6.** POSIX character classes: repeat R4's idea with `[[:upper:]]` to show the lines of `notes.txt` that start with an upper case letter. Then show the lines that contain punctuation, and count the lines of `people.csv` that contain a digit.
+
+```bash
+grep '^[[:upper:]]' notes.txt                              # R6: Linux is fun, TODO: learn awk, Pipes connect commands, The quick brown fox
+grep '[[:punct:]]' notes.txt                               # R6: the two lines with a colon
+grep -c '[[:digit:]]' people.csv                           # R6: 7, every line but the header
+# a class goes inside a bracket expression, so you write two pairs of brackets: [[:upper:]]
+# others: [:lower:] [:alpha:] [:digit:] [:alnum:] [:space:] [:punct:]
+# a range like [A-Z] depends on the locale; in some locales it also matches lower case letters
+# [[:upper:]] always means upper case letters, so prefer the classes in scripts
+```
+
+- **R7.** The `?` quantifier: search `src` recursively for `TODO` followed by an optional colon and then a space, with one pattern.
+
+```bash
+grep -rE 'TODO:? ' src                                     # R7: all three TODO lines
+# ? makes the element before it optional: zero or one time
+# so TODO:? matches both TODO (Util.cs, Readme.md) and TODO: (Program.cs)
+# ? is an extended regex operator, hence -E; in basic mode write 'TODO:\? '
+```
+
+- **R8.** The `*` quantifier: run `printf 'ac\nabc\nabbbc\nadc\n' | grep 'ab*c'`. Which lines match, and why `ac`? Then count the `ERROR` lines for `/api/users` with `.*`.
+
+```bash
+printf 'ac\nabc\nabbbc\nadc\n' | grep 'ab*c'               # R8: ac, abc, abbbc
+grep -c 'ERROR.*/api/users' app.log                        # R8: 16
+# * means zero or more of the element before it, so b* also matches no b at all: ac matches
+# adc does not: d is not a b
+# .* is any character, any number of times: anything, or nothing, between ERROR and /api/users
+# * also works in basic mode, without -E
+```
+
+- **R9.** The `{ }` quantifier: count the requests in `app.log` that took 1000 ms or more, by matching a four-digit duration.
+
+```bash
+grep -cE ' [0-9]{4}ms' app.log                             # R9: 28
+# {4} means exactly 4 times, so [0-9]{4} is four digits in a row
+# the space in front makes sure the number starts there; without it, a five-digit 12345ms would match too
+# {n,m} is n to m times, {n,} n or more, so ' [0-9]{4,}ms' would be safer for longer durations
+```
+
+- **R10.** Basic vs. extended: write R9 again without `-E`. Then compare `printf 'a|b\nab\na\n' | grep 'a|b'` with the same command using `grep -E`.
+
+```bash
+grep -c ' [0-9]\{4\}ms' app.log                            # R10: 28, the same as R9
+printf 'a|b\nab\na\n' | grep 'a|b'                        # R10: a|b
+printf 'a|b\nab\na\n' | grep -E 'a|b'                     # R10: a|b, ab, a
+# in basic mode (BRE) { } ? + | ( ) are plain characters; a backslash turns them into operators
+# in extended mode (-E, ERE) it is the other way round, which is easier to read
+# without -E, 'a|b' looks for the three characters a|b literally, so only the first line matches
+# with -E, | means or, so every line with an a or a b matches
+```
+
+- **R11.** Alternation and groups: count the requests in `app.log` to `/api/items` or `/api/orders` that have a numeric ID, with one pattern.
+
+```bash
+grep -cE '/api/(items|orders)/[0-9]+ ' app.log             # R11: 237
+# ( ) groups the alternation, so | chooses only between items and orders
+# without the group, '/api/items|orders/[0-9]+ ' means /api/items OR orders/[0-9]+
+# [0-9]+ is one or more digits, and the space after it ends the path
+```
+
+- **R12.** Putting it together: from `printf '555-1234\n5551234\n555-12345\n(555) 123-4567\n12-3456\n'`, keep only the lines that are exactly three digits, a dash and four digits.
+
+```bash
+printf '555-1234\n5551234\n555-12345\n(555) 123-4567\n12-3456\n' | grep -E '^[0-9]{3}-[0-9]{4}$'   # R12: 555-1234
+# ^ and $ together make the pattern match the whole line, not just a part of it
+# without the anchors, 555-12345 would match (it contains 555-1234) and so would (555) 123-4567
+# this is the usual way to validate a format: anchor both ends and describe every character
+```
+
 ## Part C: `sort` and `uniq`
 
 - **C1.** Sort `notes.txt` alphabetically. Which lines come first, and where do the lines starting with a lower case letter go?
@@ -727,6 +845,26 @@ echo 'SGVsbG8gTGludXg=' | base64 -d; echo                  # B17: Hello Linux (t
 echo -n 'hello linux' | base64                             # B17: aGVsbG8gbGludXg= (without -n, echo adds a newline that changes the encoded output)
 echo 'Hello Linux' | tr 'A-Za-z' 'N-ZA-Mn-za-m'            # B18: Uryyb Yvahk
 echo 'Uryyb Yvahk' | tr 'A-Za-z' 'N-ZA-Mn-za-m'            # B18: Hello Linux (the alphabet has 26 letters, so rotating by 13 twice returns the original)
+
+# Part B2
+grep 't.e' notes.txt                                       # R1: the end
+grep -c '.' app.log                                        # R2: 600
+grep -c '\.' app.log                                       # R2: 0
+grep -c 'ms$' app.log                                      # R3: 458
+grep '^[A-D]' people.csv                                   # R4: Anna, Ben, Carla, David
+grep '^[^A-Z]' notes.txt                                   # R5: linux is everywhere, todo: learn sed, the end
+grep '^[[:upper:]]' notes.txt                              # R6: Linux is fun, TODO: learn awk, Pipes connect commands, The quick brown fox
+grep '[[:punct:]]' notes.txt                               # R6: the two lines with a colon
+grep -c '[[:digit:]]' people.csv                           # R6: 7, every line but the header
+grep -rE 'TODO:? ' src                                     # R7: all three TODO lines
+printf 'ac\nabc\nabbbc\nadc\n' | grep 'ab*c'               # R8: ac, abc, abbbc
+grep -c 'ERROR.*/api/users' app.log                        # R8: 16
+grep -cE ' [0-9]{4}ms' app.log                             # R9: 28
+grep -c ' [0-9]\{4\}ms' app.log                            # R10: 28, the same as R9
+printf 'a|b\nab\na\n' | grep 'a|b'                        # R10: a|b
+printf 'a|b\nab\na\n' | grep -E 'a|b'                     # R10: a|b, ab, a
+grep -cE '/api/(items|orders)/[0-9]+ ' app.log             # R11: 237
+printf '555-1234\n5551234\n555-12345\n(555) 123-4567\n12-3456\n' | grep -E '^[0-9]{3}-[0-9]{4}$'   # R12: 555-1234
 
 # Part C
 sort notes.txt                                             # C1: depends on the locale: with LC_ALL=C all upper case comes first, in en_US.UTF-8 they are mixed

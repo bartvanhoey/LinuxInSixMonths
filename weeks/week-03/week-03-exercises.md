@@ -2,12 +2,13 @@
 
 # Week 03 - Exercises
 
-Try each task yourself first; the solutions are in [week-03-solutions.md](week-03-solutions.md). Parts A to H use one practice folder, so you can drill the commands without touching real data. The parts follow the sessions in the [plan](week-03-plan.md):
+Try each task yourself first; the solutions are in [week-03-solutions.md](week-03-solutions.md). All parts use one practice folder, so you can drill the commands without touching real data. The parts follow the sessions in the [plan](week-03-plan.md):
 
 | Part | Topic | Plan exercise |
 | --- | --- | --- |
 | A | Redirection and pipes | 3 |
 | B | `grep`, `tr`, `cut`, `wc` | 1 |
+| B2 | Regular expressions | 1 |
 | C | `sort` and `uniq` | 1 |
 | D | `sed` | 1 |
 | E | `awk` | 1 |
@@ -244,6 +245,82 @@ Work from inside the folder (`cd ~/tmp/pipes-lab`) for every part.
 ```
 
 - [ ] B18. With `tr`, rotate every letter of `Hello Linux` by 13 positions (ROT13), keeping the case. Then run the result through the same command again. What do you get, and why?
+
+```bash
+
+```
+
+## Part B2: regular expressions
+
+These drills cover Chapter 19. Use `grep` on the practice files. Start without `-E`, and add it only when the pattern needs an extended operator (`?`, `+`, `{ }`, `|`, `( )`), so you learn which ones need it.
+
+- [ ] R1. The any character: show the lines of `notes.txt` that contain `t`, then any one character, then `e`. Why does `The quick brown fox` not match?
+
+```bash
+
+```
+
+- [ ] R2. Run `grep -c '.' app.log` and `grep -c '\.' app.log`. Why are the counts so different?
+
+```bash
+
+```
+
+- [ ] R3. Anchors: count the lines of `app.log` that end with `ms`. Which log level do they belong to, and why?
+
+```bash
+
+```
+
+- [ ] R4. Bracket expressions: show the people in `people.csv` whose name starts with a letter from `A` to `D`.
+
+```bash
+
+```
+
+- [ ] R5. Negation: show the lines of `notes.txt` that do **not** start with an upper case letter, using a bracket expression. How is this different from `grep -v '^[A-Z]'`?
+
+```bash
+
+```
+
+- [ ] R6. POSIX character classes: repeat R4's idea with `[[:upper:]]` to show the lines of `notes.txt` that start with an upper case letter. Then show the lines that contain punctuation, and count the lines of `people.csv` that contain a digit.
+
+```bash
+
+```
+
+- [ ] R7. The `?` quantifier: search `src` recursively for `TODO` followed by an optional colon and then a space, with one pattern.
+
+```bash
+
+```
+
+- [ ] R8. The `*` quantifier: run `printf 'ac\nabc\nabbbc\nadc\n' | grep 'ab*c'`. Which lines match, and why `ac`? Then count the `ERROR` lines for `/api/users` with `.*`.
+
+```bash
+
+```
+
+- [ ] R9. The `{ }` quantifier: count the requests in `app.log` that took 1000 ms or more, by matching a four-digit duration.
+
+```bash
+
+```
+
+- [ ] R10. Basic vs. extended: write R9 again without `-E`. Then compare `printf 'a|b\nab\na\n' | grep 'a|b'` with the same command using `grep -E`.
+
+```bash
+
+```
+
+- [ ] R11. Alternation and groups: count the requests in `app.log` to `/api/items` or `/api/orders` that have a numeric ID, with one pattern.
+
+```bash
+
+```
+
+- [ ] R12. Putting it together: from `printf '555-1234\n5551234\n555-12345\n(555) 123-4567\n12-3456\n'`, keep only the lines that are exactly three digits, a dash and four digits.
 
 ```bash
 

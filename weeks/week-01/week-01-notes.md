@@ -221,11 +221,11 @@ Use the `-i` option of `ls` to show the inode number in front of each entry:
 ```bash
 username@hostname:~/playground$ ls -li
 total 16
-45378 drwxr-xr-x 2 bartvanhoey bartvanhoey 4096 Nov 19 19:28 dir1
-45386 drwxr-xr-x 2 bartvanhoey bartvanhoey 4096 Nov 19 19:28 dir2
-45342 -rw-r--r-- 4 bartvanhoey bartvanhoey 1482 Nov 19 18:07 fun
-45342 -rw-r--r-- 4 bartvanhoey bartvanhoey 1482 Nov 19 18:07 fun-hard
- 2963 lrwxrwxrwx 1 bartvanhoey bartvanhoey    3 Nov 19 19:28 fun-sym -> fun
+45378 drwxr-xr-x 2 user user 4096 Nov 19 19:28 dir1
+45386 drwxr-xr-x 2 user user 4096 Nov 19 19:28 dir2
+45342 -rw-r--r-- 4 user user 1482 Nov 19 18:07 fun
+45342 -rw-r--r-- 4 user user 1482 Nov 19 18:07 fun-hard
+ 2963 lrwxrwxrwx 1 user user    3 Nov 19 19:28 fun-sym -> fun
 ```
 
 _Moved to [Week 2, Exercise 1](../week-02/week-02-notes.md#exercise-1): Directories of Linux Systems._

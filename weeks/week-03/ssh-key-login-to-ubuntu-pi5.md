@@ -46,7 +46,7 @@ drwx------  ~/.ssh                   (700)
 To add a key to a Pi that doesn't have it yet, log in once with the password and run:
 
 ```bash
-ssh-copy-id -i ~/.ssh/id_ed25519.pub bartvanhoey@192.168.0.194
+ssh-copy-id -i ~/.ssh/id_ed25519.pub user@192.168.0.194
 ```
 
 `ssh-copy-id` appends the key to `authorized_keys` and sets the right modes.
@@ -56,7 +56,7 @@ ssh-copy-id -i ~/.ssh/id_ed25519.pub bartvanhoey@192.168.0.194
 ```text
 Host ubuntu-pi5
       HostName 192.168.0.194
-      User bartvanhoey
+      User user
       IdentityFile ~/.ssh/id_ed25519
       IdentitiesOnly yes
 ```
@@ -86,7 +86,7 @@ ssh ubuntu-pi5 'uptime'
 
 ```bash
 ssh -G ubuntu-pi5 | grep -E '^(hostname|user|identityfile|identitiesonly) '
-# user bartvanhoey
+# user user
 # hostname 192.168.0.194
 # identitiesonly yes
 # identityfile ~/.ssh/id_ed25519

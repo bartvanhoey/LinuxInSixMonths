@@ -1,4 +1,4 @@
-[← Week 3 - Pipes and text tools](week-03-pipes-and-text-tools.md)
+[← Week 3 - Pipes and text tools](../../weeks/week-03/week-03-pipes-and-text-tools.md)
 
 # Week 3 - Pipes and text tools: notes
 
@@ -16,25 +16,25 @@
 
 > Master grep (with -r, -i, -E), sed, awk, sort, uniq, cut, tr, xargs, wc.
 
-Exercises: [Part B: `grep`, `tr`, `cut`, `wc`](week-03-exercises.md#part-b-grep-tr-cut-wc), [Part C: `sort` and `uniq`](week-03-exercises.md#part-c-sort-and-uniq), [Part D: `sed`](week-03-exercises.md#part-d-sed), [Part E: `awk`](week-03-exercises.md#part-e-awk), [Part F: `xargs`](week-03-exercises.md#part-f-xargs).
+Exercises: [Part B: `grep`, `tr`, `cut`, `wc`](../../weeks/week-03/week-03-exercises.md#part-b-grep-tr-cut-wc), [Part C: `sort` and `uniq`](../../weeks/week-03/week-03-exercises.md#part-c-sort-and-uniq), [Part D: `sed`](../../weeks/week-03/week-03-exercises.md#part-d-sed), [Part E: `awk`](../../weeks/week-03/week-03-exercises.md#part-e-awk), [Part F: `xargs`](../../weeks/week-03/week-03-exercises.md#part-f-xargs).
 
 ## Exercise 2
 
 > Analyse an ASP.NET Core log file: top 10 error messages, requests per minute, slowest endpoints.
 
-Exercises: [Part G: log analysis](week-03-exercises.md#part-g-log-analysis).
+Exercises: [Part G: log analysis](../../weeks/week-03/week-03-exercises.md#part-g-log-analysis).
 
 ## Exercise 3
 
 > Learn redirection and pipes (>, >>, 2>&1, |, tee) and process substitution.
 
-Exercises: [Part A: redirection and pipes](week-03-exercises.md#part-a-redirection-and-pipes), [Part H: process substitution](week-03-exercises.md#part-h-process-substitution).
+Exercises: [Part A: redirection and pipes](../../weeks/week-03/week-03-exercises.md#part-a-redirection-and-pipes), [Part H: process substitution](../../weeks/week-03/week-03-exercises.md#part-h-process-substitution).
 
 ## Exercise 4
 
 > Bandit levels 13-20.
 
-Not in the exercises file: see [Session 5 in the plan](week-03-plan.md#session-5-bandit-13-20-and-wrap-up-exercise-4--deliverable) and [bandit.md](../../overthewire/bandit.md).
+Not in the exercises file: see [Session 5 in the plan](../../weeks/week-03/week-03-plan.md#session-5-bandit-13-20-and-wrap-up-exercise-4--deliverable) and [bandit.md](../../overthewire/bandit.md).
 
 ## Deliverable
 

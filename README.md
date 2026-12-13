@@ -24,6 +24,17 @@ Build A? · Quality A? · Architecture A? · Tests C?* · Dead Code A? · API A~
 - **Do it by hand first, then automate.** Phases 3-4 are manual on purpose; Ansible in Phase 7 makes the same work repeatable.
 - **Setup:** WSL2 with Ubuntu LTS on your Windows machine, plus one small VPS or VM (a few euros per month) that you are allowed to break.
 
+### How this repo is organised
+
+The repo holds two kinds of material:
+
+| Folder | For whom | What is in it |
+| --- | --- | --- |
+| `weeks/week-NN/` | **Guide**, for every reader | The weekly page, a detailed plan, exercises with a lab setup, solutions. Neutral, reusable, no personal notes. |
+| `journal/week-NN/` | **Author's journal**, a worked example | One learner's notes: reading notes per chapter, write-ups, side stories from real setups. |
+
+Follow the guide and keep your own notes in your own repo; read the journal when you want to see how someone else worked through a week. Week 3 is the first week split this way; the other weeks still keep their notes in the week folder and will follow.
+
 ### A realistic expectation
 
 Six months of steady work makes you a strong, confident practitioner: you can own Linux servers, containers and build agents in your own projects and at work. True expert level comes from years of production incidents, so the capstone and the post-mortems matter most; they compress that experience as far as practice can.

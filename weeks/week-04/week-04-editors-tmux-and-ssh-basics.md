@@ -19,7 +19,7 @@
 
 **Deliverable:** Dotfiles repo on GitHub. Phase 1 checkpoint: finish Bandit up to about level 20.
 
-**My notes:** [week-04-notes.md](week-04-notes.md)
+**Worked example:** [the author's journal for this week](../../journal/week-04/week-04-notes.md). Keep your own notes in your own repo.
 
 ---
 

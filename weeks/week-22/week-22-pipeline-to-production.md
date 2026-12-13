@@ -17,7 +17,7 @@
 
 **Deliverable:** One push triggers a build, test and zero-touch deploy to your VPS.
 
-**My notes:** [week-22-notes.md](week-22-notes.md)
+**Worked example:** [the author's journal for this week](../../journal/week-22/week-22-notes.md). Keep your own notes in your own repo.
 
 ---
 

@@ -19,7 +19,7 @@
 
 **Deliverable:** A one-page 'what happens when I open my site' write-up with commands for each step.
 
-**My notes:** [week-13-notes.md](week-13-notes.md)
+**Worked example:** [the author's journal for this week](../../journal/week-13/week-13-notes.md). Keep your own notes in your own repo.
 
 ---
 

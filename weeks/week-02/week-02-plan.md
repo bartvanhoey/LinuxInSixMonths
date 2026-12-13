@@ -1,10 +1,10 @@
-[← Week 2 - Filesystem and files](week-02-filesystem-and-files.md) | [My notes](week-02-notes.md)
+[← Week 2 - Filesystem and files](week-02-filesystem-and-files.md) | [Exercises](week-02-exercises.md) | [Solutions](week-02-solutions.md) | [Author's journal](../../journal/week-02/week-02-notes.md)
 
 # Week 2 - Filesystem and files: detailed plan
 
 **Goal:** Move around confidently and know where things live.
 
-**Budget:** 6-8 hours in 5 sessions. The checklists to tick off live in [week-02-notes.md](week-02-notes.md); this file is the reference behind them.
+**Budget:** 6-8 hours in 5 sessions. This file is the reference behind the weekly checklist. The drills to type are in [week-02-exercises.md](week-02-exercises.md); your results and write-ups go in your own notes (see the [author's journal](../../journal/week-02/week-02-notes.md) for an example).
 
 **Reading:** Ch. 2 Navigation; Ch. 3 Exploring the System (including symbolic and hard links); Ch. 4 Manipulating Files and Directories (including `ln`); Ch. 17 Searching for Files (`find`). Optional: Ch. 15 Storage Media for `df` and `mount`.
 
@@ -91,14 +91,13 @@ Practice these patterns, each on a real directory:
 - Expect these themes: `find` by size/owner/group (6-7), `grep` and `sort | uniq -u` (8-9), `strings` (9), `base64 -d` (10), `tr` rot13 (11), and repeated decompression with `xxd -r` (12).
 - Update the progress table in [overthewire/README.md](../../overthewire/README.md).
 
-**Cheatsheet (deliverable):** add to [cheatsheet.md](../../cheatsheet.md) the Viewing files, Disk usage, Links, Finding files and Tricky file names sections. Include one-line "what I'd forget" examples. Only commands you have actually run.
+**Cheatsheet (deliverable):** add to your own cheat sheet (the author's [cheatsheet.md](../../cheatsheet.md) shows one way to set it up) the Viewing files, Disk usage, Links, Finding files and Tricky file names sections. Include one-line "what I'd forget" examples. Only commands you have actually run.
 
 **Wrap-up:**
 
-- Tick the exercises and the **Done** box in [week-02-filesystem-and-files.md](week-02-filesystem-and-files.md).
-- Set the status in [week-02-notes.md](week-02-notes.md) to **Done**.
-- Run the markdownlint check before pushing (see the README).
-- Commit via a branch like `docs/week-02-...`, matching the week 1 PR flow.
+- Tick the exercises and the **Done** box in [week-02-filesystem-and-files.md](week-02-filesystem-and-files.md) (in your fork, or in your own checklist).
+- Go through the self-check below.
+- Commit your notes, cheat sheet and scripts to your own repo.
 
 ## Self-check before moving on
 

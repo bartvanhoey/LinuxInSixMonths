@@ -17,7 +17,7 @@
 
 **Deliverable:** A self-hosted Linux agent that builds your app.
 
-**My notes:** [week-21-notes.md](week-21-notes.md)
+**Worked example:** [the author's journal for this week](../../journal/week-21/week-21-notes.md). Keep your own notes in your own repo.
 
 ---
 

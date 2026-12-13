@@ -19,7 +19,7 @@
 
 **Deliverable:** A tested deploy.sh that passes shellcheck without warnings.
 
-**My notes:** [week-15-notes.md](week-15-notes.md)
+**Worked example:** [the author's journal for this week](../../journal/week-15/week-15-notes.md). Keep your own notes in your own repo.
 
 ---
 

@@ -19,7 +19,9 @@
 
 **Deliverable:** A personal cheat sheet (Markdown) in a git repo; add to it all 6 months.
 
-**My notes:** [week-02-notes.md](week-02-notes.md)
+**Go deeper:** [detailed plan](week-02-plan.md) · [exercises](week-02-exercises.md) · [solutions](week-02-solutions.md)
+
+**Worked example:** [the author's journal for this week](../../journal/week-02/week-02-notes.md). Keep your own notes in your own repo.
 
 ---
 

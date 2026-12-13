@@ -19,7 +19,9 @@
 
 **Deliverable:** A working WSL dev setup and a short note of what felt different from Windows.
 
-**My notes:** [week-01-notes.md](week-01-notes.md)
+**Go deeper:** [exercises](week-01-exercises.md)
+
+**Worked example:** [the author's journal for this week](../../journal/week-01/week-01-notes.md). Keep your own notes in your own repo.
 
 ---
 

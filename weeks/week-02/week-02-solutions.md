@@ -1,4 +1,4 @@
-[Exercises](week-02-exercises.md) | [Plan](week-02-plan.md) | [My notes](week-02-notes.md)
+[← Week 2 - Filesystem and files](week-02-filesystem-and-files.md) | [Exercises](week-02-exercises.md) | [Plan](week-02-plan.md) | [Author's journal](../../journal/week-02/week-02-notes.md)
 
 # Week 02 - Solutions
 

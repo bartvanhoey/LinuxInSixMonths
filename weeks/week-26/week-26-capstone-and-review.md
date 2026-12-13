@@ -17,7 +17,7 @@
 
 **Deliverable:** A clean-room rebuild in under one hour, documented.
 
-**My notes:** [week-26-notes.md](week-26-notes.md)
+**Worked example:** [the author's journal for this week](../../journal/week-26/week-26-notes.md). Keep your own notes in your own repo.
 
 ---
 

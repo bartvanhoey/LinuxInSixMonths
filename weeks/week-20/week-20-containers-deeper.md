@@ -17,7 +17,7 @@
 
 **Deliverable:** Phase 5 checkpoint: a hardened, scanned, small image pushed to a registry.
 
-**My notes:** [week-20-notes.md](week-20-notes.md)
+**Worked example:** [the author's journal for this week](../../journal/week-20/week-20-notes.md). Keep your own notes in your own repo.
 
 ---
 

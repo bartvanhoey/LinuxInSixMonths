@@ -33,7 +33,7 @@ The repo holds two kinds of material:
 | `weeks/week-NN/` | **Guide**, for every reader | The weekly page, a detailed plan, exercises with a lab setup, solutions. Neutral, reusable, no personal notes. |
 | `journal/week-NN/` | **Author's journal**, a worked example | One learner's notes: reading notes per chapter, write-ups, side stories from real setups. |
 
-Follow the guide and keep your own notes in your own repo; read the journal when you want to see how someone else worked through a week. Week 3 is the first week split this way; the other weeks still keep their notes in the week folder and will follow.
+Follow the guide and keep your own notes in your own repo; read the journal when you want to see how someone else worked through a week.
 
 ### A realistic expectation
 

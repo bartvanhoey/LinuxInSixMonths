@@ -19,7 +19,7 @@
 
 **Deliverable:** A documented tunnel setup that exposes the database only to your laptop.
 
-**My notes:** [week-14-notes.md](week-14-notes.md)
+**Worked example:** [the author's journal for this week](../../journal/week-14/week-14-notes.md). Keep your own notes in your own repo.
 
 ---
 

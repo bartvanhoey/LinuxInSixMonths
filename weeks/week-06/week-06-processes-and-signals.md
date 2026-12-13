@@ -19,7 +19,7 @@
 
 **Deliverable:** A .NET worker that logs a clean shutdown on SIGTERM, with notes on what you observed.
 
-**My notes:** [week-06-notes.md](week-06-notes.md)
+**Worked example:** [the author's journal for this week](../../journal/week-06/week-06-notes.md). Keep your own notes in your own repo.
 
 ---
 

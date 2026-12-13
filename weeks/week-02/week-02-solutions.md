@@ -10,10 +10,10 @@ Peek only after you tried the [exercises](week-02-exercises.md). The setups for 
 # 1.1. List the first 10 entries in the /etc directory.
 ls /etc | head -10
 
-# 1.2. head /etc/passwd displays the first 10 lines of /etc/passwd, a system file containing basic account information, such as usernames and assigned user IDs.
+# 1.2. Show the first 10 lines of /etc/passwd, a system file containing basic account information, such as usernames and assigned user IDs.
 head /etc/passwd
 
-# 1.3. `head -n 20 /etc/passwd` would instead show the first 20 lines.
+# 1.3. Show the first 20 lines of /etc/passwd instead.
 head -n 20 /etc/passwd
 
 # 1.4. Count all .conf files under /etc, ignoring permission errors
@@ -46,7 +46,7 @@ cat < ...hidden-file
 file my-files/*
 cat my-files/filename
 
-# 2.5. in one line, find the only human-readable file in the folder my-files and display its content, ignoring the other files that are binary or empty
+# 2.5. In one line, find the only human-readable file in the folder my-files and display its content, ignoring the other files that are binary or empty
 cat "$(file my-files/* | awk -F': ' '$2 ~ /^ASCII text/ {print $1}')"
 
 ```
@@ -88,7 +88,7 @@ ls -ld /tmp
 # 4.1. Show the disk usage of ~/src directory inside the user's home directory, in human-readable format (e.g., KB, MB, GB):
 du -sh ~/src
 
-# 4.2. sizes of everything in /var, hiding permission errors
+# 4.2. Sizes of everything in /var, hiding permission errors
 du -sh /var/* 2>/dev/null
 
 # 4.3. 10 biggest files and directories under here
@@ -123,7 +123,7 @@ find . -type f -size 1033c ! -executable -exec cat {} +
 # 6.4. Same search, display the contents with all spaces and newlines removed, then end with one newline
 find . -type f -size 1033c ! -executable -exec cat {} + | tr -d ' \n';  echo
 
-# 6.5. find all files in the entire filesystem owned by alice, in group devs, and exactly 33 bytes in size, ignoring permission errors
+# 6.5. Find all files in the entire filesystem owned by alice, in group devs, and exactly 33 bytes in size, ignoring permission errors
 find / -type f -user alice -group devs -size 33c 2>/dev/null
 
 # 6.6. Same search, and display the contents of each match

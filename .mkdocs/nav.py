@@ -7,6 +7,9 @@ entry per week linked under it. Each week lists, when the file exists:
 - Study guide: the file the README links to
 - Exercises: week-NN-exercises.md
 - My notes: week-NN-notes.md
+- Reading notes: a nested group of the chapter notes, week-NN-chNN-*.md in
+  chapter order and then week-NN-awk.md, titled by their first "# " heading
+  without the "Week N notes - " prefix
 - every other .md file in the week folder, titled by its first "# " heading
 
 So adding a page to a week folder, or a week to the README, needs no change
@@ -18,6 +21,8 @@ from pathlib import Path
 
 PHASE = re.compile(r"^### (Phase \d+: .+?)\s*$")
 WEEK = re.compile(r"^- \[(Week \d+ - [^\]]+)\]\((weeks/week-(\d+)/[^)]+\.md)\)")
+READING = re.compile(r"^week-\d+-(ch\d+-.+|awk)\.md$")
+NOTES_PREFIX = re.compile(r"^Week \d+ notes - ")
 
 
 def _title(path):
@@ -48,6 +53,16 @@ def build_weeks_nav(root):
             if (folder / name).is_file():
                 pages.append({label: f"{rel}/{name}"})
         known = {Path(guide).name, f"week-{nn}-exercises.md", f"week-{nn}-notes.md"}
+        # Chapters first (ch06 before ch19, as the names sort), then awk.
+        reading = sorted(
+            (f for f in folder.glob("*.md") if READING.match(f.name)),
+            key=lambda f: (f.name.endswith("-awk.md"), f.name),
+        )
+        if reading:
+            pages.append({"Reading notes": [
+                {NOTES_PREFIX.sub("", _title(f)): f"{rel}/{f.name}"} for f in reading
+            ]})
+            known |= {f.name for f in reading}
         for extra in sorted(folder.glob("*.md")):
             if extra.name not in known:
                 pages.append({_title(extra): f"{rel}/{extra.name}"})

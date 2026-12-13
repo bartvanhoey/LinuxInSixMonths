@@ -22,7 +22,7 @@ I use one ed25519 key, the same one as on Windows. The comment at the end of the
 
 ```bash
 ssh-keygen -lf ~/.ssh/id_ed25519.pub
-# 256 SHA256:CM1PdR30nlxxr016BsFSNcNG4u84iSKve8g5LRfOXm0 bartv@DESKTOP-35EVQ3A (ED25519)
+# 256 SHA256:CM1PdR30nlxxr016BsFSNcNG4u84iSKve8g5LRfOXm0 user@host (ED25519)
 ```
 
 To reuse a Windows key in WSL, copy it from `/mnt/c` and tighten the mode. SSH refuses a private key that others can read:

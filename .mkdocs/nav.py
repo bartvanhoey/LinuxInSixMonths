@@ -18,9 +18,6 @@ when the files exist:
     without the "Week N notes - " prefix
   - every other journal page, titled by its first "# " heading
 
-Weeks that have no journal folder yet still keep their notes in the guide
-folder; those notes are listed flat under the week, as before the split.
-
 So adding a page to a week or journal folder, or a week to the README, needs
 no change to mkdocs.yml.
 """
@@ -41,8 +38,8 @@ def _title(path):
     return path.stem
 
 
-def _journal_pages(folder, rel, nn, skip=()):
-    """My notes, the Reading notes group and the other pages of a notes folder."""
+def _journal_pages(folder, rel, nn):
+    """My notes, the Reading notes group and the other pages of a journal folder."""
     pages = []
     notes = f"week-{nn}-notes.md"
     if (folder / notes).is_file():
@@ -56,7 +53,7 @@ def _journal_pages(folder, rel, nn, skip=()):
         pages.append({"Reading notes": [
             {NOTES_PREFIX.sub("", _title(f)): f"{rel}/{f.name}"} for f in reading
         ]})
-    known = set(skip) | {notes} | {f.name for f in reading}
+    known = {notes} | {f.name for f in reading}
     for extra in sorted(folder.glob("*.md")):
         if extra.name not in known:
             pages.append({_title(extra): f"{rel}/{extra.name}"})
@@ -84,19 +81,14 @@ def build_weeks_nav(root):
         if (folder / exercises).is_file():
             pages.append({"Exercises": f"{rel}/{exercises}"})
         skip = {Path(guide).name, exercises}
+        for extra in sorted(folder.glob("*.md")):
+            if extra.name not in skip:
+                pages.append({_title(extra): f"{rel}/{extra.name}"})
         journal = root / "journal" / f"week-{nn}"
         if journal.is_dir():
-            for extra in sorted(folder.glob("*.md")):
-                if extra.name not in skip:
-                    pages.append({_title(extra): f"{rel}/{extra.name}"})
             journal_pages = _journal_pages(journal, f"journal/week-{nn}", nn)
             if journal_pages:
                 pages.append({"Author's journal": journal_pages})
-        else:
-            # Not split yet: the notes still live in the guide folder.
-            notes = _journal_pages(folder, rel, nn, skip)
-            # Keep the old order: My notes right after Exercises.
-            pages += notes
         phase.append({title: pages})
     return nav
 

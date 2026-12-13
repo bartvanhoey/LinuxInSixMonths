@@ -17,7 +17,7 @@
 
 **Deliverable:** Your app running on the VPS, surviving a reboot, reachable on its Kestrel port.
 
-**My notes:** [week-10-notes.md](week-10-notes.md)
+**Worked example:** [the author's journal for this week](../../journal/week-10/week-10-notes.md). Keep your own notes in your own repo.
 
 ---
 

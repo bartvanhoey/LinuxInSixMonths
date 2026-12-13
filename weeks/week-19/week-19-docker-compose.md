@@ -17,7 +17,7 @@
 
 **Deliverable:** The full stack running from one compose file on the VPS.
 
-**My notes:** [week-19-notes.md](week-19-notes.md)
+**Worked example:** [the author's journal for this week](../../journal/week-19/week-19-notes.md). Keep your own notes in your own repo.
 
 ---
 

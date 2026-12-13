@@ -17,7 +17,7 @@
 
 **Deliverable:** A short explainer in your own words: 'what is a container, really'.
 
-**My notes:** [week-17-notes.md](week-17-notes.md)
+**Worked example:** [the author's journal for this week](../../journal/week-17/week-17-notes.md). Keep your own notes in your own repo.
 
 ---
 

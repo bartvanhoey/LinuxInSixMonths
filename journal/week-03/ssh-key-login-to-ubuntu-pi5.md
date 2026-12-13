@@ -2,7 +2,7 @@
 
 # SSH key login to my Raspberry Pi 5 with a `~/.ssh/config` host alias
 
-From WSL I log in to my Raspberry Pi 5 (Ubuntu 26.10, hostname `ubuntu-pi5`) with `ssh ubuntu-pi5`. I don't type a password, an IP address or a user name. This note shows how it fits together. It is a preview of week 4, exercise 3. See also [Clone from GitHub over SSH in WSL](../week-04/github-ssh-keys-and-multiple-accounts-in-wsl.md), which uses the same `~/.ssh/config` trick for GitHub accounts.
+From WSL I log in to my Raspberry Pi 5 (Ubuntu 26.10, hostname `ubuntu-pi5`) with `ssh ubuntu-pi5`. I don't type a password, an IP address or a user name. This note shows how it fits together. It is a preview of week 4, exercise 3. See also [Clone from GitHub over SSH in WSL](../../weeks/week-04/github-ssh-keys-and-multiple-accounts-in-wsl.md), which uses the same `~/.ssh/config` trick for GitHub accounts.
 
 ## How it fits together
 

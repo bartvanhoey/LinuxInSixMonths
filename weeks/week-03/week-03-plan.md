@@ -1,10 +1,10 @@
-[← Week 3 - Pipes and text tools](week-03-pipes-and-text-tools.md) | [My notes](week-03-notes.md) | [Exercises](week-03-exercises.md)
+[← Week 3 - Pipes and text tools](week-03-pipes-and-text-tools.md) | [Exercises](week-03-exercises.md) | [Solutions](week-03-solutions.md) | [Author's journal](../../journal/week-03/week-03-notes.md)
 
 # Week 3 - Pipes and text tools: detailed plan
 
 **Goal:** Use the shell as a data-processing tool.
 
-**Budget:** 6-8 hours in 5 sessions. This file is the reference behind the weekly checklist. The drills to type are in [week-03-exercises.md](week-03-exercises.md); your results and write-ups go in [week-03-notes.md](week-03-notes.md).
+**Budget:** 6-8 hours in 5 sessions. This file is the reference behind the weekly checklist. The drills to type are in [week-03-exercises.md](week-03-exercises.md); your results and write-ups go in your own notes (see the [author's journal](../../journal/week-03/week-03-notes.md) for an example).
 
 **Reading:** Ch. 6 Redirection; Ch. 7 Seeing the World as the Shell Sees It; Ch. 19 Regular Expressions (`grep`); Ch. 20 Text Processing (`sort`, `uniq`, `cut`, `tr`, `sed`). `awk` is not covered, use its man page.
 
@@ -96,14 +96,13 @@ If you have a real log from a .NET app (for example the one from week 2's `tail-
 - Remember the week 2 reminder: an SSH client refuses a private key whose mode is not `600`.
 - Update the progress table in [overthewire/README.md](../../overthewire/README.md).
 
-**One-liners (deliverable):** collect 15 useful one-liners, each with a one-line explanation, in the Pipes and text tools section of [cheatsheet.md](../../cheatsheet.md) (and list them under Deliverable in the notes). Good candidates are the top-N pattern, requests per minute, `sed` path normalisation, the `awk` group-by, `xargs -0`, `diff <(...) <(...)` and `tee` in the middle of a pipeline. Only commands you have actually run.
+**One-liners (deliverable):** collect 15 useful one-liners, each with a one-line explanation, in your own cheat sheet (the author's [cheatsheet.md](../../cheatsheet.md) shows one way to set it up). Good candidates are the top-N pattern, requests per minute, `sed` path normalisation, the `awk` group-by, `xargs -0`, `diff <(...) <(...)` and `tee` in the middle of a pipeline. Only commands you have actually run.
 
 **Wrap-up:**
 
-- Tick the exercises and the **Done** box in [week-03-pipes-and-text-tools.md](week-03-pipes-and-text-tools.md).
-- Set the status in [week-03-notes.md](week-03-notes.md) to **Done**.
-- Run the markdownlint check before pushing (see the README).
-- Commit via a branch like `docs/week-03-...`, matching the earlier weeks' PR flow.
+- Tick the exercises and the **Done** box in [week-03-pipes-and-text-tools.md](week-03-pipes-and-text-tools.md) (in your fork, or in your own checklist).
+- Go through the self-check below.
+- Commit your notes, one-liners and scripts to your own repo.
 
 ## Self-check before moving on
 

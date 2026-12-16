@@ -100,6 +100,40 @@ wc -l < app.log
 sort -o n2.txt n2.txt
 ```
 
+- **A10.** Write the line `Hello $HOME` to `hello.txt` with a here-document whose marker is quoted (`<<'EOF'`), and show the file. Then repeat it with an unquoted `EOF`. What differs, and why?
+
+```bash
+cat <<'EOF' > hello.txt
+Hello $HOME
+EOF
+cat hello.txt   # Hello $HOME
+
+cat <<EOF > hello.txt
+Hello $HOME
+EOF
+cat hello.txt   # Hello /home/user
+
+# <<EOF feeds the lines up to the line EOF to the command's stdin, like < but with the text written inline
+# with a quoted marker ('EOF') the shell takes the text literally, so $HOME stays as it is
+# with an unquoted marker the shell expands $variables, $(commands) and backslashes inside the text first
+# quote the marker when the text must stay as written, such as a script or a config file with $ in it
+```
+
+- **A11.** Run `ls /nonexistent | wc -l` and print `$?`. Run it again and print `${PIPESTATUS[@]}`. Then turn on `set -o pipefail`, run it once more and print `$?`. What does each one show, and why?
+
+```bash
+ls /nonexistent | wc -l; echo $?                    # 0, then 0
+ls /nonexistent | wc -l; echo "${PIPESTATUS[@]}"    # 0, then 2 0
+set -o pipefail
+ls /nonexistent | wc -l; echo $?                    # 0, then 2
+set +o pipefail                                     # turn it off again in an interactive shell
+
+# $? holds the exit status of the last command of a pipeline only: wc succeeded, so 0, and the ls error is lost
+# PIPESTATUS is a bash array with one status per stage: ls exited with 2, wc with 0
+# with pipefail the pipeline returns the last non-zero status of any stage, so the failure of ls shows up
+# scripts often start with set -euo pipefail, so a failing stage in the middle of a pipeline stops the script
+```
+
 ## Part B: `grep`, `tr`, `cut`, `wc`
 
 - **B1.** Show the lines of `notes.txt` that contain `linux`, ignoring case.
@@ -784,152 +818,4 @@ n=0; while read -r l; do n=$((n+1)); done < <(grep ERROR app.log); echo "procsub
 ```bash
 paste -d' ' <(cut -d' ' -f2 app.log | head -3) <(cut -d' ' -f6 app.log | head -3)   # H6: ERROR 1390ms, INFO 104ms, INFO 44ms
 # paste joins line 1 of each input, then line 2, and so on; -d' ' puts a space between them
-```
-
-## Quick reference
-
-All answers as one list of commands.
-
-```bash
-cd ~/tmp/pipes-lab
-
-# Part A
-date > out.txt; hostname >> out.txt; cat out.txt           # A1: > overwrites, >> appends
-ls /nonexistent 2> err.txt                                 # A2: only stdout would show; nothing appears
-ls /nonexistent /tmp > out.txt 2> err.txt                  # A3: out.txt has the /tmp listing, err.txt the error
-ls /nonexistent /tmp > all.txt 2>&1                        # A4: both streams in one file
-ls /nonexistent /tmp &> all2.txt                           # A4: the short form
-find /etc -name '*.conf' 2>/dev/null | wc -l               # A5
-ls /usr/bin | tee bins.txt | wc -l                         # A6: bins.txt gets the same lines wc counts
-echo "extra" | tee -a bins.txt > /dev/null                 # A6: -a appends
-wc -w <<< "one two three"                                  # A7: prints 3
-cat <<'EOF' > hello.txt
-Hello $HOME
-EOF
-cat hello.txt                                              # A7: quoted EOF, so $HOME stays literal
-wc -l app.log; wc -l < app.log                             # A8: the first prints "600 app.log", the second only "600":
-                                                           #     with < the shell opens the file, so wc does not know its name
-cp notes.txt n2.txt; sort n2.txt > n2.txt; wc -c < n2.txt  # A9: 0 bytes. The shell truncates n2.txt before sort reads it.
-sort -o n2.txt n2.txt                                      # A9: safe, or use a temporary file
-ls /nonexistent | wc -l; echo $?                           # A10: $? is the status of the last stage only (wc: 0)
-ls /nonexistent | wc -l; echo "${PIPESTATUS[@]}"           # A10: 2 0, one status per stage
-set -o pipefail                                            # A10: now the whole pipeline fails if any stage fails
-
-# Part B
-grep -i linux notes.txt                                    # B1
-grep -in todo notes.txt                                    # B2
-grep -vic todo notes.txt                                   # B3: 5 (-c counts, -v inverts, -i ignores case)
-grep -w the notes.txt                                      # B4: only "the end": matching is case sensitive without -i
-grep -rn TODO src                                          # B5
-grep -rn --include='*.cs' TODO src                         # B6
-grep -rl TODO src                                          # B6: -l prints only file names
-grep -riE 'todo|fixme' src | wc -l                         # B7: 4
-grep -oE ' [45][0-9]{2} ' app.log | sort | uniq -c         # B8: 69 for 404, 73 for 500
-grep -B1 -A1 -m1 ERROR app.log                             # B9: -m1 stops after the first match
-grep -c '^2026-12-01T10:5' app.log                         # B10: ^ anchors at the start of the line
-echo "hello world" | tr a-z A-Z                            # B11
-echo "a1b2c3" | tr -d 0-9
-echo "a   b    c" | tr -s ' '
-cut -d, -f1,3 people.csv                                   # B12
-cut -d' ' -f2 app.log | head -2
-wc notes.txt                                               # B13: lines, words, bytes (7 21 116)
-{ head -c 64 /dev/urandom; printf '\n==== secret42\n'; head -c 64 /dev/urandom; } > mixed.bin
-strings mixed.bin | grep -E '={2,}'                        # B14: strings drops the binary noise, grep keeps the line with ==
-echo '==== secret42' | grep -oP '={2,}\s*\K\S+'            # B15: \K discards everything matched so far, so only secret42 is printed
-echo '==== secret42' | sed -E 's/^=+ *//'                  # B15: or strip the leading = and spaces with sed
-echo 'hello linux' | base64 > encoded.txt                  # B16: aGVsbG8gbGludXgK
-base64 -d encoded.txt                                      # B16: hello linux
-echo 'SGVsbG8gTGludXg=' | base64 -d; echo                  # B17: Hello Linux (the file's trailing newline is part of the data, so it is part of the encoding)
-echo -n 'hello linux' | base64                             # B17: aGVsbG8gbGludXg= (without -n, echo adds a newline that changes the encoded output)
-echo 'Hello Linux' | tr 'A-Za-z' 'N-ZA-Mn-za-m'            # B18: Uryyb Yvahk
-echo 'Uryyb Yvahk' | tr 'A-Za-z' 'N-ZA-Mn-za-m'            # B18: Hello Linux (the alphabet has 26 letters, so rotating by 13 twice returns the original)
-
-# Part B2
-grep 't.e' notes.txt                                       # R1: the end
-grep -c '.' app.log                                        # R2: 600
-grep -c '\.' app.log                                       # R2: 0
-grep -c 'ms$' app.log                                      # R3: 458
-grep '^[A-D]' people.csv                                   # R4: Anna, Ben, Carla, David
-grep '^[^A-Z]' notes.txt                                   # R5: linux is everywhere, todo: learn sed, the end
-grep '^[[:upper:]]' notes.txt                              # R6: Linux is fun, TODO: learn awk, Pipes connect commands, The quick brown fox
-grep '[[:punct:]]' notes.txt                               # R6: the two lines with a colon
-grep -c '[[:digit:]]' people.csv                           # R6: 7, every line but the header
-grep -rE 'TODO:? ' src                                     # R7: all three TODO lines
-printf 'ac\nabc\nabbbc\nadc\n' | grep 'ab*c'               # R8: ac, abc, abbbc
-grep -c 'ERROR.*/api/users' app.log                        # R8: 16
-grep -cE ' [0-9]{4}ms' app.log                             # R9: 28
-grep -c ' [0-9]\{4\}ms' app.log                            # R10: 28, the same as R9
-printf 'a|b\nab\na\n' | grep 'a|b'                        # R10: a|b
-printf 'a|b\nab\na\n' | grep -E 'a|b'                     # R10: a|b, ab, a
-grep -cE '/api/(items|orders)/[0-9]+ ' app.log             # R11: 237
-printf '555-1234\n5551234\n555-12345\n(555) 123-4567\n12-3456\n' | grep -E '^[0-9]{3}-[0-9]{4}$'   # R12: 555-1234
-
-# Part C
-sort notes.txt                                             # C1: depends on the locale: with LC_ALL=C all upper case comes first, in en_US.UTF-8 they are mixed
-printf '10\n9\n100\n' | sort                               # C2: 10, 100, 9 (text order)
-printf '10\n9\n100\n' | sort -n                            # C2: 9, 10, 100 (numeric)
-tail -n +2 people.csv | sort -t, -k4 -n | tail -1          # C3: Felix,dev,Hamburg,5900
-printf 'a\nb\na\n' | sort -u                               # C4: a, b
-printf 'a\nb\na\n' | sort | uniq -c                        # C4: 2 a, 1 b
-printf 'a\nb\na\n' | sort | uniq -d                        # C4: a
-printf 'a\nb\na\n' | uniq                                  # C5: nothing is collapsed, because the two a are not neighbours
-cut -d' ' -f2 app.log | sort | uniq -c | sort -rn          # C6: 458 INFO, 73 ERROR, 69 WARN
-printf '1K\n1M\n1G\n' | sort -hr                           # C7: 1G, 1M, 1K
-printf 'a\nb\na\nc\n' | sort | uniq -u                     # C8: b, c (-u keeps only lines that occur once; sort puts duplicates next to each other, uniq only compares neighbours)
-
-# Part D
-sed -n '2s/linux/Linux/p' notes.txt                        # D1: or: sed 's/linux/Linux/' notes.txt | sed -n 2p
-sed -n '6s/o/0/gp' notes.txt                               # D2: line 1 has no o, so use line 6; without g only the first o per line changes
-sed -n '2,4p' notes.txt                                    # D3
-sed '/TODO/d' notes.txt                                    # D4: "todo: learn sed" stays: case sensitive
-cp notes.txt n3.txt; sed -i.bak 's/fun/great/' n3.txt      # D5
-diff n3.txt n3.txt.bak
-sed -E 's/([0-9]+)ms/\1 ms/' app.log | head -1             # D6
-sed -E 's#/(items|orders|users)/[0-9]+#/\1/ID#' app.log | cut -d' ' -f4 | sort | uniq -c   # D7
-sed -n '/ERROR/p' app.log                                  # D8
-
-# Part E
-awk '{print $2}' app.log | sort | uniq -c                  # E1
-awk -F, 'NR>1 {print $1, $4}' people.csv | head -2         # E2: NR>1 skips the header
-awk -F, 'NR>1 {sum+=$4} END {print sum, sum/(NR-1)}' people.csv   # E3: 35300 5042.86
-awk -F, 'NR>1 {c[$2]++} END {for (t in c) print t, c[t]}' people.csv | sort            # E4
-awk -F, 'NR>1 {s[$2]+=$4} END {for (t in s) printf "%s %.0f\n", t, s[t]}' people.csv | sort   # E5
-awk '$6+0 > 1500' app.log                                  # E6: awk reads the leading number of "1585ms" when you add 0
-awk '$2=="ERROR" && $6+0 > 1000 {n++} END {print n}' app.log   # E7
-awk 'BEGIN {print "start"} END {print NR " lines"}' app.log    # E8: NR holds the last line number, 600
-awk '{print NF}' app.log | sort -n | uniq -c               # E9: 458 lines with 6 fields; the message adds words on WARN (8) and ERROR (9 or 10)
-
-# Part F
-find src -name '*.cs' | xargs wc -l                        # F1
-echo a b c | xargs -n 1                                    # F2
-find src -name '*.cs' | xargs -I{} echo file:{}            # F3
-touch 'my file.txt'
-find . -name 'my*' | xargs ls                              # F4: fails, "my" and "file.txt" are two arguments
-find . -name 'my*' -print0 | xargs -0 ls -l                # F4: NUL separated, safe
-rm 'my file.txt'
-find src -name '*.cs' -exec wc -l {} +                     # F5: the same without a pipe. Prefer xargs when the
-                                                           #     input is not from find, or for -P parallel runs.
-
-# Part G
-grep ERROR app.log | cut -d' ' -f7- | sort | uniq -c | sort -rn | head -10          # G1: 4 messages, 16 to 20 each
-cut -c12-16 app.log | sort | uniq -c | sort -rn | head -3                           # G2: 18 at 10:58 and at 10:20, 16 at 10:09
-sed -E 's#/(items|orders|users)/[0-9]+#/\1/ID#' app.log |
-  awk '{p=$4; ms=$6; sub(/ms/,"",ms); s[p]+=ms; n[p]++}
-       END {for (p in s) printf "%.0f %s\n", s[p]/n[p], p}' | sort -rn | head -3    # G3
-awk '{n[$5]++} END {for (s in n) print s, n[s]}' app.log | sort                      # G4: 200 458, 404 69, 500 73
-awk '{t++} $2=="ERROR" {e++} END {printf "%.1f%%\n", 100*e/t}' app.log               # G5: 12.2%
-sort -k6,6 -nr app.log | head -5 | cut -d' ' -f1,2,4,6                              # G6: -k6,6 sorts on the duration field only
-grep ERROR app.log | cut -c12-16 | sort | uniq -c | sort -rn | head -3              # G7
-awk '{t++; if ($2=="ERROR") e++; if ($2=="WARN") w++; ms=$6+0; if (ms>max) max=ms}
-     END {print "total", t, "errors", e, "warnings", w, "slowest", max "ms"}' app.log   # G8
-
-# Part H
-diff <(cut -d, -f1 people.csv | tail -n +2 | sort) <(sort notes.txt)   # H1: diff needs two files, a pipe gives it one stream
-wc -l <(grep ERROR app.log)                                # H2: prints "73 /dev/fd/63": the substitution is a file name
-comm -12 <(grep -o '/api/[a-z]*' app.log | sort -u) <(printf '/api/items\n/api/zzz\n' | sort)   # H3: /api/items
-n=0; grep ERROR app.log | while read -r l; do n=$((n+1)); done; echo "pipe: $n"       # H4: 0, wrong
-n=0; while read -r l; do n=$((n+1)); done < <(grep ERROR app.log); echo "procsub: $n"  # H5: 73
-# H4/H5: each side of a pipe runs in a subshell, so the loop's n is lost when the pipe ends.
-#        With < <(...) the loop runs in your shell and keeps n.
-paste -d' ' <(cut -d' ' -f2 app.log | head -3) <(cut -d' ' -f6 app.log | head -3)        # H6
 ```

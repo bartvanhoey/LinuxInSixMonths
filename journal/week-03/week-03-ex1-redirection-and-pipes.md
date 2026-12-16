@@ -70,6 +70,8 @@ _Answer._
 
 ## Part H: process substitution
 
+Done in Session 4, after the text tools (Parts B–F) and log analysis (Part G).
+
 - [ ] H1. Use `diff <(...) <(...)` to compare the sorted names of `people.csv` (without header) with the sorted lines of `notes.txt`. Why can you not use `|` here?
 
 ```bash

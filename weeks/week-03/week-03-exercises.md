@@ -140,6 +140,18 @@ Work from inside the folder (`cd ~/tmp/pipes-lab`) for every part.
 
 ```
 
+- [ ] A10. Write the line `Hello $HOME` to `hello.txt` with a here-document whose marker is quoted (`<<'EOF'`), and show the file. Then repeat it with an unquoted `EOF`. What differs, and why?
+
+```bash
+
+```
+
+- [ ] A11. Run `ls /nonexistent | wc -l` and print `$?`. Run it again and print `${PIPESTATUS[@]}`. Then turn on `set -o pipefail`, run it once more and print `$?`. What does each one show, and why?
+
+```bash
+
+```
+
 ## Part B: `grep`, `tr`, `cut`, `wc`
 
 - [ ] B1. Show the lines of `notes.txt` that contain `linux`, ignoring case.

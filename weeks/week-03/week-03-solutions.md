@@ -1,4 +1,4 @@
-[← Week 3 - Pipes and text tools](week-03-pipes-and-text-tools.md) | [Exercises](week-03-exercises.md) | [Plan](week-03-plan.md) | [Author's journal](../../journal/week-03/week-03-notes.md)
+[← Week 3 - Pipes and text tools](week-03-pipes-and-text-tools.md) | [Exercises](week-03-exercises.md) | [Plan](week-03-plan.md) | [Author's journal](../../journal/week-03/week-03-journal.md)
 
 # Week 03 - Solutions
 

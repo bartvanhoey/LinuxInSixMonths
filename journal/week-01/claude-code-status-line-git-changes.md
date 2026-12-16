@@ -1,4 +1,4 @@
-[← Week 1 - WSL2 as your daily driver notes](week-01-notes.md)
+[← Week 1 - WSL2 as your daily driver notes](week-01-journal.md)
 
 # See git changes while working in Claude Code
 

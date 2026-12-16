@@ -1,10 +1,10 @@
-[← Week 3 - Pipes and text tools](week-03-pipes-and-text-tools.md) | [Exercises](week-03-exercises.md) | [Solutions](week-03-solutions.md) | [Author's journal](../../journal/week-03/week-03-notes.md)
+[← Week 3 - Pipes and text tools](week-03-pipes-and-text-tools.md) | [Exercises](week-03-exercises.md) | [Solutions](week-03-solutions.md) | [Author's journal](../../journal/week-03/week-03-journal.md)
 
 # Week 3 - Pipes and text tools: detailed plan
 
 **Goal:** Use the shell as a data-processing tool.
 
-**Budget:** 6-8 hours in 5 sessions. This file is the reference behind the weekly checklist. The drills to type are in [week-03-exercises.md](week-03-exercises.md); your results and write-ups go in your own notes (see the [author's journal](../../journal/week-03/week-03-notes.md) for an example).
+**Budget:** 6-8 hours in 5 sessions. This file is the reference behind the weekly checklist. The drills to type are in [week-03-exercises.md](week-03-exercises.md); your results and write-ups go in your own notes (see the [author's journal](../../journal/week-03/week-03-journal.md) for an example).
 
 **Reading:** Ch. 6 Redirection; Ch. 7 Seeing the World as the Shell Sees It; Ch. 19 Regular Expressions (`grep`); Ch. 20 Text Processing (`sort`, `uniq`, `cut`, `tr`, `sed`). `awk` is not covered, use its man page.
 

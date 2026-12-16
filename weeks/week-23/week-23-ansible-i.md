@@ -17,7 +17,7 @@
 
 **Deliverable:** A base-hardening playbook that turns a fresh VM into your standard server.
 
-**Worked example:** [the author's journal for this week](../../journal/week-23/week-23-notes.md). Keep your own notes in your own repo.
+**Worked example:** [the author's journal for this week](../../journal/week-23/week-23-journal.md). Keep your own notes in your own repo.
 
 ---
 

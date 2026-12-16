@@ -1,4 +1,4 @@
-[← Week 1 - WSL2 as your daily driver notes](week-01-notes.md)
+[← Week 1 - WSL2 as your daily driver notes](week-01-journal.md)
 
 # Restore from a private on-prem NuGet feed in WSL (401 Unauthorized)
 

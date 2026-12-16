@@ -17,7 +17,7 @@
 
 **Deliverable:** A dashboard and at least three working alerts; a successful restore test.
 
-**Worked example:** [the author's journal for this week](../../journal/week-25/week-25-notes.md). Keep your own notes in your own repo.
+**Worked example:** [the author's journal for this week](../../journal/week-25/week-25-journal.md). Keep your own notes in your own repo.
 
 ---
 

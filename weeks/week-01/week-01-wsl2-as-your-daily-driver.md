@@ -21,7 +21,7 @@
 
 **Go deeper:** [exercises](week-01-exercises.md)
 
-**Worked example:** [the author's journal for this week](../../journal/week-01/week-01-notes.md). Keep your own notes in your own repo.
+**Worked example:** [the author's journal for this week](../../journal/week-01/week-01-journal.md). Keep your own notes in your own repo.
 
 ---
 

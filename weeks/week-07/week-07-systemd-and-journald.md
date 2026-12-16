@@ -17,7 +17,7 @@
 
 **Deliverable:** A working unit and timer pair in your repo, plus a systemd cheat sheet.
 
-**Worked example:** [the author's journal for this week](../../journal/week-07/week-07-notes.md). Keep your own notes in your own repo.
+**Worked example:** [the author's journal for this week](../../journal/week-07/week-07-journal.md). Keep your own notes in your own repo.
 
 ---
 

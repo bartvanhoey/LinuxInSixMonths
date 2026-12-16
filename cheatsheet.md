@@ -44,7 +44,7 @@ My own quick reference, built up week by week over the 26-week plan. One line pe
 | `info cmd` | Info entry, sometimes longer than the man page. |
 | `alias name='cmd'` | Define a shortcut; `alias` alone lists them. |
 
-The four kinds of commands are explained in [Week 1 notes: Working with Commands](journal/week-01/week-01-notes.md#5-working-with-commands).
+The four kinds of commands are explained in [Week 1 notes: Working with Commands](journal/week-01/week-01-journal.md#5-working-with-commands).
 
 ## Navigation
 
@@ -77,7 +77,7 @@ The four kinds of commands are explained in [Week 1 notes: Working with Commands
 | `tree -d` | Directories only. |
 | `tree -a -I node_modules` | Include hidden files, but skip a pattern. |
 
-The fields of `ls -l` are explained in [Week 1 notes: Explanation of ls -l output](journal/week-01/week-01-notes.md#explanation-of-ls--l-output).
+The fields of `ls -l` are explained in [Week 1 notes: Explanation of ls -l output](journal/week-01/week-01-journal.md#explanation-of-ls--l-output).
 
 ## Wildcards
 

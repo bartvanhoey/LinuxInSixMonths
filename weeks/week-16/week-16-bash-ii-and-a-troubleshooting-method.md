@@ -19,7 +19,7 @@
 
 **Deliverable:** Phase 4 checkpoint: a runbook another person could follow at 3 a.m.
 
-**Worked example:** [the author's journal for this week](../../journal/week-16/week-16-notes.md). Keep your own notes in your own repo.
+**Worked example:** [the author's journal for this week](../../journal/week-16/week-16-journal.md). Keep your own notes in your own repo.
 
 ---
 

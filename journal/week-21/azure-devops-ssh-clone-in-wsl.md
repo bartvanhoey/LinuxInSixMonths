@@ -1,4 +1,4 @@
-[← Week 21 - Azure DevOps agent on Linux notes](week-21-notes.md)
+[← Week 21 - Azure DevOps agent on Linux notes](week-21-journal.md)
 
 # Clone an Azure DevOps repo over SSH in WSL
 

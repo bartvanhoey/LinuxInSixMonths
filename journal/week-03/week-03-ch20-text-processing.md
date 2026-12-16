@@ -1,4 +1,4 @@
-[← Week 3 notes](week-03-notes.md)
+[← Week 3 notes](week-03-journal.md)
 
 # Week 3 notes - Chapter 20: Text Processing
 

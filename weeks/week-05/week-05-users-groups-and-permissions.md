@@ -19,7 +19,7 @@
 
 **Deliverable:** A shared directory setup that works for two users, documented with the exact commands.
 
-**Worked example:** [the author's journal for this week](../../journal/week-05/week-05-notes.md). Keep your own notes in your own repo.
+**Worked example:** [the author's journal for this week](../../journal/week-05/week-05-journal.md). Keep your own notes in your own repo.
 
 ---
 

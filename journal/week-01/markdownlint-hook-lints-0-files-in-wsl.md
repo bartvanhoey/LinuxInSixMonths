@@ -1,4 +1,4 @@
-[← Week 1 - WSL2 as your daily driver notes](week-01-notes.md)
+[← Week 1 - WSL2 as your daily driver notes](week-01-journal.md)
 
 # The markdownlint pre-push hook lints 0 files in WSL
 

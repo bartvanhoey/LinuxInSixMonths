@@ -1,4 +1,4 @@
-[← Week 3 - Pipes and text tools notes](week-03-notes.md)
+[← Week 3 - Pipes and text tools notes](week-03-journal.md)
 
 # SSH key login to my Raspberry Pi 5 with a `~/.ssh/config` host alias
 

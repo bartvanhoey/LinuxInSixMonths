@@ -21,7 +21,7 @@
 
 **Go deeper:** [detailed plan](week-03-plan.md) · [exercises](week-03-exercises.md) · [solutions](week-03-solutions.md)
 
-**Worked example:** [the author's journal for this week](../../journal/week-03/week-03-notes.md), with reading notes and side notes. Keep your own notes in your own repo.
+**Worked example:** [the author's journal for this week](../../journal/week-03/week-03-journal.md), with reading notes and side notes. Keep your own notes in your own repo.
 
 ---
 

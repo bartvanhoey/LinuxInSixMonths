@@ -17,7 +17,7 @@
 
 **Deliverable:** Your app live on a domain with valid TLS and an A grade on an online TLS test.
 
-**Worked example:** [the author's journal for this week](../../journal/week-11/week-11-notes.md). Keep your own notes in your own repo.
+**Worked example:** [the author's journal for this week](../../journal/week-11/week-11-journal.md). Keep your own notes in your own repo.
 
 ---
 

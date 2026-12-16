@@ -19,7 +19,7 @@
 
 **Deliverable:** Phase 2 checkpoint: a self-test where you explain each topic from memory without notes.
 
-**Worked example:** [the author's journal for this week](../../journal/week-08/week-08-notes.md). Keep your own notes in your own repo.
+**Worked example:** [the author's journal for this week](../../journal/week-08/week-08-journal.md). Keep your own notes in your own repo.
 
 ---
 

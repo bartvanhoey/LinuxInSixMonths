@@ -79,7 +79,7 @@ If not, enable it:
 
 3. Verify with `systemctl is-system-running`.
 
-You only need systemd if you want to run services the normal Linux way. It becomes important from [Week 7](../week-07/week-07-notes.md) onwards.
+You only need systemd if you want to run services the normal Linux way. It becomes important from [Week 7](../week-07/week-07-journal.md) onwards.
 
 ## Exercise 2
 
@@ -228,9 +228,9 @@ total 16
  2963 lrwxrwxrwx 1 user user    3 Nov 19 19:28 fun-sym -> fun
 ```
 
-_Moved to [Week 2, Exercise 1](../week-02/week-02-notes.md#exercise-1): Directories of Linux Systems._
+_Moved to [Week 2, Exercise 1](../week-02/week-02-journal.md#exercise-1): Directories of Linux Systems._
 
-_Moved to [Week 2, Exercise 2](../week-02/week-02-notes.md#exercise-2): Example of a symbolic link._
+_Moved to [Week 2, Exercise 2](../week-02/week-02-journal.md#exercise-2): Example of a symbolic link._
 
 ### 4 Manipulating Files and Directories
 

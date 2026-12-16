@@ -17,7 +17,7 @@
 
 **Deliverable:** A hardening checklist you could hand to a colleague, with every command listed.
 
-**Worked example:** [the author's journal for this week](../../journal/week-09/week-09-notes.md). Keep your own notes in your own repo.
+**Worked example:** [the author's journal for this week](../../journal/week-09/week-09-journal.md). Keep your own notes in your own repo.
 
 ---
 

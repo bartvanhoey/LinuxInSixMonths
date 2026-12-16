@@ -16,19 +16,19 @@
 
 > Master grep (with -r, -i, -E), sed, awk, sort, uniq, cut, tr, xargs, wc.
 
-Exercises: [Part B: `grep`, `tr`, `cut`, `wc`](../../weeks/week-03/week-03-exercises.md#part-b-grep-tr-cut-wc), [Part B2: regular expressions](../../weeks/week-03/week-03-exercises.md#part-b2-regular-expressions), [Part C: `sort` and `uniq`](../../weeks/week-03/week-03-exercises.md#part-c-sort-and-uniq), [Part D: `sed`](../../weeks/week-03/week-03-exercises.md#part-d-sed), [Part E: `awk`](../../weeks/week-03/week-03-exercises.md#part-e-awk), [Part F: `xargs`](../../weeks/week-03/week-03-exercises.md#part-f-xargs).
+Drills and results: [Exercise 1: Text tools](week-03-ex1-text-tools.md).
 
 ## Exercise 2
 
 > Analyse an ASP.NET Core log file: top 10 error messages, requests per minute, slowest endpoints.
 
-Exercises: [Part G: log analysis](../../weeks/week-03/week-03-exercises.md#part-g-log-analysis).
+Drills and results: [Exercise 2: Log analysis](week-03-ex2-log-analysis.md).
 
 ## Exercise 3
 
 > Learn redirection and pipes (>, >>, 2>&1, |, tee) and process substitution.
 
-Exercises: [Part A: redirection and pipes](../../weeks/week-03/week-03-exercises.md#part-a-redirection-and-pipes), [Part H: process substitution](../../weeks/week-03/week-03-exercises.md#part-h-process-substitution).
+Drills and results: [Exercise 3: Redirection and pipes](week-03-ex3-redirection-and-pipes.md).
 
 ## Exercise 4
 

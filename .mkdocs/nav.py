@@ -12,10 +12,12 @@ when the files exist:
 - Exercises: week-NN-exercises.md
 - every other guide page, titled by its first "# " heading
 - Author's journal: a nested group with
-  - My notes: week-NN-notes.md
+  - My journal: week-NN-journal.md
   - Reading notes: a nested group of the chapter notes, week-NN-chNN-*.md in
     chapter order and then week-NN-awk.md, titled by their first "# " heading
     without the "Week N notes - " prefix
+  - Exercises: a nested group of the exercise write-ups, week-NN-exN-*.md in
+    exercise order, titled the same way
   - every other journal page, titled by its first "# " heading
 
 So adding a page to a week or journal folder, or a week to the README, needs
@@ -28,6 +30,7 @@ from pathlib import Path
 PHASE = re.compile(r"^### (Phase \d+: .+?)\s*$")
 WEEK = re.compile(r"^- \[(Week \d+ - [^\]]+)\]\((weeks/week-(\d+)/[^)]+\.md)\)")
 READING = re.compile(r"^week-\d+-(ch\d+-.+|awk)\.md$")
+EXERCISE = re.compile(r"^week-\d+-ex\d+-.+\.md$")
 NOTES_PREFIX = re.compile(r"^Week \d+ notes - ")
 
 
@@ -39,11 +42,11 @@ def _title(path):
 
 
 def _journal_pages(folder, rel, nn):
-    """My notes, the Reading notes group and the other pages of a journal folder."""
+    """My journal, the Reading notes and Exercises groups and the other pages of a journal folder."""
     pages = []
-    notes = f"week-{nn}-notes.md"
+    notes = f"week-{nn}-journal.md"
     if (folder / notes).is_file():
-        pages.append({"My notes": f"{rel}/{notes}"})
+        pages.append({"My journal": f"{rel}/{notes}"})
     # Chapters first (ch06 before ch19, as the names sort), then awk.
     reading = sorted(
         (f for f in folder.glob("*.md") if READING.match(f.name)),
@@ -53,7 +56,13 @@ def _journal_pages(folder, rel, nn):
         pages.append({"Reading notes": [
             {NOTES_PREFIX.sub("", _title(f)): f"{rel}/{f.name}"} for f in reading
         ]})
-    known = {notes} | {f.name for f in reading}
+    # ex1 before ex2; fine up to nine exercises a week.
+    exercises = sorted(f for f in folder.glob("*.md") if EXERCISE.match(f.name))
+    if exercises:
+        pages.append({"Exercises": [
+            {NOTES_PREFIX.sub("", _title(f)): f"{rel}/{f.name}"} for f in exercises
+        ]})
+    known = {notes} | {f.name for f in reading} | {f.name for f in exercises}
     for extra in sorted(folder.glob("*.md")):
         if extra.name not in known:
             pages.append({_title(extra): f"{rel}/{extra.name}"})

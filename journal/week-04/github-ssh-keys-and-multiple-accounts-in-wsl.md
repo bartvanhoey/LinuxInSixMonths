@@ -1,4 +1,4 @@
-[← Week 4 - Editors, tmux and SSH basics notes](week-04-notes.md)
+[← Week 4 - Editors, tmux and SSH basics notes](week-04-journal.md)
 
 # Clone from GitHub over SSH in WSL (Permission denied (publickey))
 

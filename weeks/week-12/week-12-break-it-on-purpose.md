@@ -17,7 +17,7 @@
 
 **Deliverable:** Five post-mortems. Phase 3 checkpoint: rebuild the whole server from your notes in under 2 hours.
 
-**Worked example:** [the author's journal for this week](../../journal/week-12/week-12-notes.md). Keep your own notes in your own repo.
+**Worked example:** [the author's journal for this week](../../journal/week-12/week-12-journal.md). Keep your own notes in your own repo.
 
 ---
 

@@ -17,7 +17,7 @@
 
 **Deliverable:** Dockerfile for your Blazor app with the image size before and after optimisation.
 
-**Worked example:** [the author's journal for this week](../../journal/week-18/week-18-notes.md). Keep your own notes in your own repo.
+**Worked example:** [the author's journal for this week](../../journal/week-18/week-18-journal.md). Keep your own notes in your own repo.
 
 ---
 

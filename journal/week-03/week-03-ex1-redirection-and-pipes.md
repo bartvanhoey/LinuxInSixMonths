@@ -97,10 +97,23 @@ sort n2.txt > n2.txt # empty
 sort -o n2.txt n2.txt
 ```
 
-- [ ] A10. Write the line `Hello $HOME` to `hello.txt` with a here-document whose marker is quoted (`<<'EOF'`), and show the file. Then repeat it with an unquoted `EOF`. What differs, and why?
+- [x] A10. Write the line `Hello $HOME` to `hello.txt` with a here-document whose marker is quoted (`<<'EOF'`), and show the file. Then repeat it with an unquoted `EOF`. What differs, and why?
 
 ```bash
+cat <<'EOF' > hello.txt
+Hello $HOME
+EOF
+cat hello.txt   # Hello $HOME
 
+cat <<EOF > hello.txt
+Hello $HOME
+EOF
+cat hello.txt   # Hello /home/user
+
+# <<EOF feeds the lines up to the line EOF to the command's stdin, like < but with the text written inline
+# with a quoted marker ('EOF') the shell takes the text literally, so $HOME stays as it is
+# with an unquoted marker the shell expands $variables, $(commands) and backslashes inside the text first
+# quote the marker when the text must stay as written, such as a script or a config file with $ in it
 ```
 
 - [ ] A11. Run `ls /nonexistent | wc -l` and print `$?`. Run it again and print `${PIPESTATUS[@]}`. Then turn on `set -o pipefail`, run it once more and print `$?`. What does each one show, and why?

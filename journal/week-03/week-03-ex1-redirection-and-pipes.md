@@ -10,25 +10,28 @@ Run from `~/tmp/pipes-lab`. Check against the [solutions](../../weeks/week-03/we
 
 ## Part A: redirection and pipes
 
-- [ ] A1. `date` to `out.txt`, then append `hostname`.
+- [x] A1. Write the output of `date` to `out.txt`, then append the output of `hostname`. Show the file.
+
+```bash
+date > out.txt
+hostname >> out.txt
+cat out.txt
+```
+
+- [x] A2. Run `ls /nonexistent` and send only the error message to `err.txt`. Check that nothing appeared on the screen.
+
+```bash
+ls /nonexistent 2> err.txt
+cat err.txt
+```
+
+- [ ] A3. Run `ls /nonexistent /tmp` so that stdout goes to `out.txt` and stderr goes to `err.txt`, in one command. What is in each file?
 
 ```bash
 
 ```
 
-- [ ] A2. Only the error of `ls /nonexistent` to `err.txt`.
-
-```bash
-
-```
-
-- [ ] A3. stdout to `out.txt` and stderr to `err.txt` in one command. What is in each file?
-
-```bash
-
-```
-
-- [ ] A4. Both streams to one file, with `2>&1` and with `&>`.
+- [ ] A4. Send both streams of the same command to one file, once with `2>&1` and once with `&>`.
 
 ```bash
 
@@ -40,25 +43,25 @@ Run from `~/tmp/pipes-lab`. Check against the [solutions](../../weeks/week-03/we
 
 ```
 
-- [ ] A6. `tee bins.txt` in the middle of a pipeline, then `tee -a`.
+- [ ] A6. Run `ls /usr/bin | tee bins.txt | wc -l`. How many lines went into `bins.txt`? Then use `tee -a` to add a line to it.
 
 ```bash
 
 ```
 
-- [ ] A7. Count words with a here-string.
+- [ ] A7. Count the words in the text `one two three` with a here-string.
 
 ```bash
 
 ```
 
-- [ ] A8. `wc -l app.log` vs `wc -l < app.log`: what differs, and why?
+- [ ] A8. Compare `wc -l app.log` with `wc -l < app.log`. What differs, and why?
 
 ```bash
 
 ```
 
-- [ ] A9. `sort n2.txt > n2.txt`: what happens, and how to sort in place safely?
+- [ ] A9. Copy `notes.txt` to `n2.txt`, then run `sort n2.txt > n2.txt`. What is in `n2.txt` afterwards, and why? How do you sort a file in place safely?
 
 ```bash
 

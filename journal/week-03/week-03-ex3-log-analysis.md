@@ -1,6 +1,6 @@
 [← Week 3 journal](week-03-journal.md)
 
-# Week 3 notes - Exercise 2: Log analysis
+# Week 3 notes - Exercise 3: Log analysis
 
 > Analyse an ASP.NET Core log file: top 10 error messages, requests per minute, slowest endpoints.
 

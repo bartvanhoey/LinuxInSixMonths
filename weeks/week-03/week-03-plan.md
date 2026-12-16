@@ -12,15 +12,15 @@
 
 | Session | Focus | Time | Exercise |
 | --- | --- | --- | --- |
-| 1 | Redirection, pipes, `tee`, here-strings | 1 h | 3 (part 1) |
-| 2 | `grep`, `tr`, `cut`, `wc`, `sort`, `uniq` | 1.5 h | 1 (part 1) |
-| 3 | `sed`, `awk`, `xargs` | 1.5 h | 1 (part 2) |
-| 4 | Log analysis and process substitution | 1.5 h | 2 + 3 (part 2) |
+| 1 | Redirection, pipes, `tee`, here-strings | 1 h | 1 (part 1) |
+| 2 | `grep`, `tr`, `cut`, `wc`, `sort`, `uniq` | 1.5 h | 2 (part 1) |
+| 3 | `sed`, `awk`, `xargs` | 1.5 h | 2 (part 2) |
+| 4 | Log analysis and process substitution | 1.5 h | 3 + 1 (part 2) |
 | 5 (weekend) | Bandit 13-20, then one-liners and wrap-up | 2-3 h | 4 + deliverable |
 
 All drills in sessions 1 to 4 work on one practice folder, `~/tmp/pipes-lab`, which the setup script in the exercises builds. It holds a fake ASP.NET Core log (`app.log`, 600 lines), a small CSV, a text file and a few source files. Everything stays under `~`, so there is nothing to clean up in `/mnt/c`.
 
-## Session 1: Redirection and pipes (Exercise 3, part 1)
+## Session 1: Redirection and pipes (Exercise 1, part 1)
 
 Every command has three streams: stdin (0), stdout (1) and stderr (2). Redirection decides where each one goes; a pipe connects stdout of one command to stdin of the next.
 
@@ -34,7 +34,7 @@ Every command has three streams: stdin (0), stdout (1) and stderr (2). Redirecti
 
 **Write down:** one sentence on why `2>&1 > file` and `> file 2>&1` differ.
 
-## Session 2: Searching, cutting and counting (Exercise 1, part 1)
+## Session 2: Searching, cutting and counting (Exercise 2, part 1)
 
 - **`grep`:**
   - Options: `-i` ignore case, `-n` line numbers, `-c` count, `-v` invert, `-w` whole word, `-l` only file names, `-o` only the match.
@@ -53,7 +53,7 @@ Every command has three streams: stdin (0), stdout (1) and stderr (2). Redirecti
 
 **Write down:** why `uniq` without `sort` can give wrong counts.
 
-## Session 3: `sed`, `awk` and `xargs` (Exercise 1, part 2)
+## Session 3: `sed`, `awk` and `xargs` (Exercise 2, part 2)
 
 - **`sed`:**
   - `s/old/new/` and the `g` flag, `-n` with `p` to print only selected lines, line addresses (`2,4p`), `/pattern/d` to delete.
@@ -70,7 +70,7 @@ Every command has three streams: stdin (0), stdout (1) and stderr (2). Redirecti
 
 **Write down:** when you would pick `sed`, when `awk`, and when `cut` for the same job.
 
-## Session 4: Log analysis and process substitution (Exercise 2 + Exercise 3, part 2)
+## Session 4: Log analysis and process substitution (Exercise 3 + Exercise 1, part 2)
 
 Treat `app.log` like a real ASP.NET Core log and answer the questions with one pipeline each:
 

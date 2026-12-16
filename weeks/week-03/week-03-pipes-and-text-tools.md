@@ -12,9 +12,9 @@
 
 **Exercises:**
 
+- [ ] Learn redirection and pipes (>, >>, 2>&1, |, tee) and process substitution.
 - [ ] Master grep (with -r, -i, -E), sed, awk, sort, uniq, cut, tr, xargs, wc.
 - [ ] Analyse an ASP.NET Core log file: top 10 error messages, requests per minute, slowest endpoints.
-- [ ] Learn redirection and pipes (>, >>, 2>&1, |, tee) and process substitution.
 - [ ] Bandit levels 13-20.
 
 **Deliverable:** A file of 15 useful one-liners, each with a one-line explanation.

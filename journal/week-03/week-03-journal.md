@@ -14,21 +14,21 @@
 
 ## Exercise 1
 
-> Master grep (with -r, -i, -E), sed, awk, sort, uniq, cut, tr, xargs, wc.
+> Learn redirection and pipes (>, >>, 2>&1, |, tee) and process substitution.
 
-Drills and results: [Exercise 1: Text tools](week-03-ex1-text-tools.md).
+Drills and results: [Exercise 1: Redirection and pipes](week-03-ex1-redirection-and-pipes.md).
 
 ## Exercise 2
 
-> Analyse an ASP.NET Core log file: top 10 error messages, requests per minute, slowest endpoints.
+> Master grep (with -r, -i, -E), sed, awk, sort, uniq, cut, tr, xargs, wc.
 
-Drills and results: [Exercise 2: Log analysis](week-03-ex2-log-analysis.md).
+Drills and results: [Exercise 2: Text tools](week-03-ex2-text-tools.md).
 
 ## Exercise 3
 
-> Learn redirection and pipes (>, >>, 2>&1, |, tee) and process substitution.
+> Analyse an ASP.NET Core log file: top 10 error messages, requests per minute, slowest endpoints.
 
-Drills and results: [Exercise 3: Redirection and pipes](week-03-ex3-redirection-and-pipes.md).
+Drills and results: [Exercise 3: Log analysis](week-03-ex3-log-analysis.md).
 
 ## Exercise 4
 

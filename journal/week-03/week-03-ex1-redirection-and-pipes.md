@@ -1,6 +1,6 @@
 [← Week 3 journal](week-03-journal.md)
 
-# Week 3 notes - Exercise 3: Redirection and pipes
+# Week 3 notes - Exercise 1: Redirection and pipes
 
 > Learn redirection and pipes (>, >>, 2>&1, |, tee) and process substitution.
 

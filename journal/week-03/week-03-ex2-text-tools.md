@@ -1,6 +1,6 @@
 [← Week 3 journal](week-03-journal.md)
 
-# Week 3 notes - Exercise 1: Text tools
+# Week 3 notes - Exercise 2: Text tools
 
 > Master grep (with -r, -i, -E), sed, awk, sort, uniq, cut, tr, xargs, wc.
 

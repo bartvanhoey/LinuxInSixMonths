@@ -77,7 +77,6 @@ wc -w <<< "one two three" # 3
 
 ```bash
 # Explain the difference between `wc -l app.log` and `wc -l < app.log`
-
 wc -l app.log
 # wc gets the filename as an argument. It opens the file itself, so it knows the name and prints it after the count.
 
@@ -93,13 +92,12 @@ wc -l < app.log
 
 # When you run sort n2.txt > n2.txt, this happens in order:
 # 1. the shell sees > n2.txt and opens the file for writing, and empties the file to 0 bytes right away
-# 2. only then the shell start sort n2.txt
+# 2. only then the shell starts sort n2.txt
 # 3. sort opens n2.txt but file already empty ...
-# 4. sorts writes its sorted output ... nothing ... into n2.txt
+# 4. sort writes its sorted output ... nothing ... into n2.txt
 
 # SOLUTION:
 sort -o n2.txt n2.txt
-
 ```
 
 ## Part B: `grep`, `tr`, `cut`, `wc`

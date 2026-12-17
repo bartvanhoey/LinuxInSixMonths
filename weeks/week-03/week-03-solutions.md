@@ -379,34 +379,13 @@ grep -cE ' [0-9]{4}ms' app.log                             # R9: 28
 # {n,m} is n to m times, {n,} n or more, so ' [0-9]{4,}ms' would be safer for longer durations
 ```
 
-- **R10.** Basic vs. extended: write R9 again without `-E`. Then compare `printf 'a|b\nab\na\n' | grep 'a|b'` with the same command using `grep -E`.
+- **R10.** Alternation and groups: count the requests in `app.log` to `/api/items` or `/api/orders` that have a numeric ID, with one pattern.
 
 ```bash
-grep -c ' [0-9]\{4\}ms' app.log                            # R10: 28, the same as R9
-printf 'a|b\nab\na\n' | grep 'a|b'                        # R10: a|b
-printf 'a|b\nab\na\n' | grep -E 'a|b'                     # R10: a|b, ab, a
-# in basic mode (BRE) { } ? + | ( ) are plain characters; a backslash turns them into operators
-# in extended mode (-E, ERE) it is the other way round, which is easier to read
-# without -E, 'a|b' looks for the three characters a|b literally, so only the first line matches
-# with -E, | means or, so every line with an a or a b matches
-```
-
-- **R11.** Alternation and groups: count the requests in `app.log` to `/api/items` or `/api/orders` that have a numeric ID, with one pattern.
-
-```bash
-grep -cE '/api/(items|orders)/[0-9]+ ' app.log             # R11: 237
+grep -cE '/api/(items|orders)/[0-9]+ ' app.log             # R10: 237
 # ( ) groups the alternation, so | chooses only between items and orders
 # without the group, '/api/items|orders/[0-9]+ ' means /api/items OR orders/[0-9]+
 # [0-9]+ is one or more digits, and the space after it ends the path
-```
-
-- **R12.** Putting it together: from `printf '555-1234\n5551234\n555-12345\n(555) 123-4567\n12-3456\n'`, keep only the lines that are exactly three digits, a dash and four digits.
-
-```bash
-printf '555-1234\n5551234\n555-12345\n(555) 123-4567\n12-3456\n' | grep -E '^[0-9]{3}-[0-9]{4}$'   # R12: 555-1234
-# ^ and $ together make the pattern match the whole line, not just a part of it
-# without the anchors, 555-12345 would match (it contains 555-1234) and so would (555) 123-4567
-# this is the usual way to validate a format: anchor both ends and describe every character
 ```
 
 ## Part C: `sort` and `uniq`

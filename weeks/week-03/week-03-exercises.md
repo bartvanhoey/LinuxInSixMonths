@@ -314,19 +314,7 @@ These drills cover Chapter 19. Use `grep` on the practice files. Start without `
 
 ```
 
-- [ ] R10. Basic vs. extended: write R9 again without `-E`. Then compare `printf 'a|b\nab\na\n' | grep 'a|b'` with the same command using `grep -E`.
-
-```bash
-
-```
-
-- [ ] R11. Alternation and groups: count the requests in `app.log` to `/api/items` or `/api/orders` that have a numeric ID, with one pattern.
-
-```bash
-
-```
-
-- [ ] R12. Putting it together: from `printf '555-1234\n5551234\n555-12345\n(555) 123-4567\n12-3456\n'`, keep only the lines that are exactly three digits, a dash and four digits.
+- [ ] R10. Alternation and groups: count the requests in `app.log` to `/api/items` or `/api/orders` that have a numeric ID, with one pattern.
 
 ```bash
 

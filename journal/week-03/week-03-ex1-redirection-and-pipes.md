@@ -116,12 +116,6 @@ cat hello.txt   # Hello /home/user
 # quote the marker when the text must stay as written, such as a script or a config file with $ in it
 ```
 
-- [ ] A11. Run `ls /nonexistent | wc -l` and print `$?`. Run it again and print `${PIPESTATUS[@]}`. Then turn on `set -o pipefail`, run it once more and print `$?`. What does each one show, and why?
-
-```bash
-
-```
-
 **Write down:** why `2>&1 > file` and `> file 2>&1` differ.
 
 Redirections are applied left to right, and `2>&1` copies stdout's target *at that moment*: in `> file 2>&1` stdout already points to `file`, so stderr follows it there; in `2>&1 > file` stderr is pointed at the terminal first, and only stdout moves to `file` afterwards.

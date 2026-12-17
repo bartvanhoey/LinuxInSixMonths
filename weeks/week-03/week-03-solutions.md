@@ -119,21 +119,6 @@ cat hello.txt   # Hello /home/user
 # quote the marker when the text must stay as written, such as a script or a config file with $ in it
 ```
 
-- **A11.** Run `ls /nonexistent | wc -l` and print `$?`. Run it again and print `${PIPESTATUS[@]}`. Then turn on `set -o pipefail`, run it once more and print `$?`. What does each one show, and why?
-
-```bash
-ls /nonexistent | wc -l; echo $?                    # 0, then 0
-ls /nonexistent | wc -l; echo "${PIPESTATUS[@]}"    # 0, then 2 0
-set -o pipefail
-ls /nonexistent | wc -l; echo $?                    # 0, then 2
-set +o pipefail                                     # turn it off again in an interactive shell
-
-# $? holds the exit status of the last command of a pipeline only: wc succeeded, so 0, and the ls error is lost
-# PIPESTATUS is a bash array with one status per stage: ls exited with 2, wc with 0
-# with pipefail the pipeline returns the last non-zero status of any stage, so the failure of ls shows up
-# scripts often start with set -euo pipefail, so a failing stage in the middle of a pipeline stops the script
-```
-
 ## Part B: `grep`, `tr`, `cut`, `wc`
 
 - **B1.** Show the lines of `notes.txt` that contain `linux`, ignoring case.

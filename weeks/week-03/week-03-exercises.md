@@ -146,12 +146,6 @@ Work from inside the folder (`cd ~/tmp/pipes-lab`) for every part.
 
 ```
 
-- [ ] A11. Run `ls /nonexistent | wc -l` and print `$?`. Run it again and print `${PIPESTATUS[@]}`. Then turn on `set -o pipefail`, run it once more and print `$?`. What does each one show, and why?
-
-```bash
-
-```
-
 ## Part B: `grep`, `tr`, `cut`, `wc`
 
 - [ ] B1. Show the lines of `notes.txt` that contain `linux`, ignoring case.

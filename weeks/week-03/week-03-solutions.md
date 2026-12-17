@@ -158,6 +158,9 @@ grep -rn TODO src
 ```bash
 # --include limits the search to .cs files
 grep -rn --include='*.cs' TODO src
+
+# -l prints only the names of the files with a match
+grep -rl --include='*.cs' TODO src
 ```
 
 - **B7.** Count the lines in `src` that contain `TODO` or `FIXME`, any case (`-E`).

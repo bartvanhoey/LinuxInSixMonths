@@ -10,16 +10,54 @@ Run from `~/tmp/pipes-lab`. Check against the [solutions](../../weeks/week-03/we
 
 ## Part C: `sort` and `uniq`
 
-- [ ] C1. Sort `notes.txt` alphabetically. Which lines come first, and where do the lines starting with a lower case letter go?
+- [x] C1. Sort `notes.txt` alphabetically. Which lines come first, and where do the lines starting with a lower case letter go?
 
 ```bash
+sort notes.txt
+# Linux is fun
+# Pipes connect commands
+# TODO: learn awk
+# The quick brown fox
+# linux is everywhere
+# the end
+# todo: learn sed
 
+# the upper case lines come first, the lower case lines go to the end as their own sorted group
+# the locale here is C.UTF-8 (check with: locale | grep COLLATE), which sorts by character code
+# A-Z are 65-90 and a-z are 97-122, so every upper case letter comes before every lower case letter
+# TODO comes before The because the second letters decide: O (79) is lower than h (104)
+# in a locale like en_US.UTF-8 upper and lower case are mixed, so linux and Linux end up together:
+LC_ALL=en_US.UTF-8 sort notes.txt
+# linux is everywhere
+# Linux is fun
+# Pipes connect commands
+# the end
+# The quick brown fox
+# TODO: learn awk
+# todo: learn sed
+
+# LC_ALL=C sort always gives the character code order, whatever the locale: use it in scripts
+# sort -f folds lower case to upper case before comparing, so it mixes them like en_US.UTF-8 does
 ```
 
-- [ ] C2. Sort the numbers `10`, `9` and `100` with a plain `sort`, then with `sort -n`. Why do they differ?
+- [x] C2. Sort the numbers `10`, `9` and `100` with a plain `sort`, then with `sort -n`. Why do they differ?
 
 ```bash
+printf '10\n9\n100\n' | sort
+# 10
+# 100
+# 9
 
+printf '10\n9\n100\n' | sort -n
+# 9
+# 10
+# 100
+
+# plain sort compares the lines as text, character by character, like words in a dictionary
+# 10 and 100 start with 1, which comes before 9, so both go first, whatever their size
+# 10 comes before 100 because it is a prefix of 100: the shorter one comes first, like cat before cats
+# -n reads each line as a number, so 9 < 10 < 100
+# add -r for largest first: sort -nr gives 100, 10, 9
 ```
 
 - [ ] C3. Skip the header of `people.csv` and show the best-paid person by sorting on the fourth field.

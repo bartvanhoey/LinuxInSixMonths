@@ -17,7 +17,9 @@ when the files exist:
     chapter order and then week-NN-awk.md, titled by their first "# " heading
     without the "Week N notes - " prefix
   - Exercises: a nested group of the exercise write-ups, week-NN-exN-*.md in
-    exercise order, titled the same way
+    exercise order, titled the same way; an exercise split over several pages,
+    week-NN-exN-a-*.md, week-NN-exN-b-*.md, ..., lists its index page,
+    week-NN-exN-*.md without a letter, first and then the parts in letter order
   - every other journal page, titled by its first "# " heading
 
 So adding a page to a week or journal folder, or a week to the README, needs
@@ -30,7 +32,7 @@ from pathlib import Path
 PHASE = re.compile(r"^### (Phase \d+: .+?)\s*$")
 WEEK = re.compile(r"^- \[(Week \d+ - [^\]]+)\]\((weeks/week-(\d+)/[^)]+\.md)\)")
 READING = re.compile(r"^week-\d+-(ch\d+-.+|awk)\.md$")
-EXERCISE = re.compile(r"^week-\d+-ex\d+-.+\.md$")
+EXERCISE = re.compile(r"^week-\d+-ex(\d+)-(?:([a-z])-)?.+\.md$")
 NOTES_PREFIX = re.compile(r"^Week \d+ notes - ")
 
 
@@ -56,8 +58,16 @@ def _journal_pages(folder, rel, nn):
         pages.append({"Reading notes": [
             {NOTES_PREFIX.sub("", _title(f)): f"{rel}/{f.name}"} for f in reading
         ]})
-    # ex1 before ex2; fine up to nine exercises a week.
-    exercises = sorted(f for f in folder.glob("*.md") if EXERCISE.match(f.name))
+    # By exercise number (ex2 before ex10), then the index page before its
+    # lettered parts (ex2-text-tools before ex2-a-..., ex2-b-...).
+    def exercise_key(f):
+        m = EXERCISE.match(f.name)
+        return (int(m[1]), m[2] or "", f.name)
+
+    exercises = sorted(
+        (f for f in folder.glob("*.md") if EXERCISE.match(f.name)),
+        key=exercise_key,
+    )
     if exercises:
         pages.append({"Exercises": [
             {NOTES_PREFIX.sub("", _title(f)): f"{rel}/{f.name}"} for f in exercises
